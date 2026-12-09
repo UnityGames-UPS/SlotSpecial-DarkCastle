@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: 2fcc4e8d05085e44eb45ed913ebaa25e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2783881724341731519
+    second: Female_vampire_0
+  - first:
+      213: 4944720918526364714
+    second: Female_vampire_1
+  - first:
+      213: 3484627034198881267
+    second: Female_vampire_2
+  - first:
+      213: 7303712092760375138
+    second: Female_vampire_3
+  - first:
+      213: 7816753879502606494
+    second: Female_vampire_4
+  - first:
+      213: 7592268754868452943
+    second: Female_vampire_5
+  - first:
+      213: -2494913550345346270
+    second: Female_vampire_6
+  - first:
+      213: -6715865126687274411
+    second: Female_vampire_7
+  - first:
+      213: 2859382229790192855
+    second: Female_vampire_8
+  - first:
+      213: 8479034408557795678
+    second: Female_vampire_9
+  - first:
+      213: -7310535654601523800
+    second: Female_vampire_10
+  - first:
+      213: 7138343838666755745
+    second: Female_vampire_11
+  - first:
+      213: 3729070723089789921
+    second: Female_vampire_12
+  - first:
+      213: 2404740748086288238
+    second: Female_vampire_13
+  - first:
+      213: -5144659151750490515
+    second: Female_vampire_14
+  - first:
+      213: -4572997276722470325
+    second: Female_vampire_15
+  - first:
+      213: -2666734763489934748
+    second: Female_vampire_16
+  - first:
+      213: -4793939785254314401
+    second: Female_vampire_17
+  - first:
+      213: 8373807917042658589
+    second: Female_vampire_18
+  - first:
+      213: -3164490896022473
+    second: Female_vampire_19
+  - first:
+      213: -4448180482843692441
+    second: Female_vampire_20
+  - first:
+      213: 7571049781761493499
+    second: Female_vampire_21
+  - first:
+      213: 2982222669803829972
+    second: Female_vampire_22
+  - first:
+      213: 3193999459659014140
+    second: Female_vampire_23
+  - first:
+      213: 7872837249775973578
+    second: Female_vampire_24
+  - first:
+      213: 1272616943110580189
+    second: Female_vampire_25
+  - first:
+      213: 2886468835868317686
+    second: Female_vampire_26
+  - first:
+      213: 6374565450325761686
+    second: Female_vampire_27
+  - first:
+      213: 7055745135167058657
+    second: Female_vampire_28
+  - first:
+      213: 1553632093099307238
+    second: Female_vampire_29
+  - first:
+      213: -1472994631191936448
+    second: Female_vampire_30
+  - first:
+      213: 7597051278905258141
+    second: Female_vampire_31
+  - first:
+      213: 530164676125155482
+    second: Female_vampire_32
+  - first:
+      213: 1575741926141240181
+    second: Female_vampire_33
+  - first:
+      213: -3291717784103920505
+    second: Female_vampire_34
+  - first:
+      213: -833759514172443211
+    second: Female_vampire_35
+  - first:
+      213: 2219394461770189002
+    second: Female_vampire_36
+  - first:
+      213: -4553482751480562385
+    second: Female_vampire_37
+  - first:
+      213: 534753958879469382
+    second: Female_vampire_38
+  - first:
+      213: 7962973421208754219
+    second: Female_vampire_39
+  - first:
+      213: 6845925918023821539
+    second: Female_vampire_40
+  - first:
+      213: 8085949076219500946
+    second: Female_vampire_41
+  - first:
+      213: 3326409788480999635
+    second: Female_vampire_42
+  - first:
+      213: -3011722650668245386
+    second: Female_vampire_43
+  - first:
+      213: -2214706557134144428
+    second: Female_vampire_44
+  - first:
+      213: -732611643939869692
+    second: Female_vampire_45
+  - first:
+      213: 3628704311683816271
+    second: Female_vampire_46
+  - first:
+      213: 4800981582450418418
+    second: Female_vampire_47
+  - first:
+      213: 6978937008615027940
+    second: Female_vampire_48
+  - first:
+      213: -6361951633847987823
+    second: Female_vampire_49
+  - first:
+      213: 2014498743784258161
+    second: Female_vampire_50
+  - first:
+      213: -5229765799356721456
+    second: Female_vampire_51
+  - first:
+      213: 5403513405960579231
+    second: Female_vampire_52
+  - first:
+      213: 2954278000452204285
+    second: Female_vampire_53
+  - first:
+      213: -6865695427417473038
+    second: Female_vampire_54
+  - first:
+      213: 8220924062340513885
+    second: Female_vampire_55
+  - first:
+      213: 2927127467762709355
+    second: Female_vampire_56
+  - first:
+      213: 3576100757926317127
+    second: Female_vampire_57
+  - first:
+      213: -6565006844096153574
+    second: Female_vampire_58
+  - first:
+      213: -6447176968070106855
+    second: Female_vampire_59
+  - first:
+      213: -5324618448310195333
+    second: Female_vampire_60
+  - first:
+      213: 917656433958967325
+    second: Female_vampire_61
+  - first:
+      213: 3800293244307837662
+    second: Female_vampire_62
+  - first:
+      213: -6928018821473809462
+    second: Female_vampire_63
+  - first:
+      213: 1678725672822341557
+    second: Female_vampire_64
+  - first:
+      213: 8617425972560564882
+    second: Female_vampire_65
+  - first:
+      213: -6690768080689719981
+    second: Female_vampire_66
+  - first:
+      213: 5393949793546022779
+    second: Female_vampire_67
+  - first:
+      213: 6830268947128468640
+    second: Female_vampire_68
+  - first:
+      213: 2190404470028564833
+    second: Female_vampire_69
+  - first:
+      213: 7433332787270012333
+    second: Female_vampire_70
+  - first:
+      213: 2867007377947297894
+    second: Female_vampire_71
+  - first:
+      213: -7093559899103045983
+    second: Female_vampire_72
+  - first:
+      213: -343377317949400467
+    second: Female_vampire_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Female_vampire_0
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 1798
+        width: 41
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14fb8e3425aad59d0800000000000000
+      internalID: -2783881724341731519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_1
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1747
+        width: 374
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c05362a7d2f9440800000000000000
+      internalID: 4944720918526364714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_2
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1744
+        width: 145
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3b52443d1eb5030800000000000000
+      internalID: 3484627034198881267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_3
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 1743
+        width: 167
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ff4be937ffb5560800000000000000
+      internalID: 7303712092760375138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_4
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 1771
+        width: 49
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90d86c0d30ba7c60800000000000000
+      internalID: 7816753879502606494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_5
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 1747
+        width: 123
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e3b3df4382d5960800000000000000
+      internalID: 7592268754868452943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_6
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 1745
+        width: 142
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2236b563859406dd0800000000000000
+      internalID: -2494913550345346270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1692
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a0f5cdf347cc2a0800000000000000
+      internalID: -6715865126687274411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_8
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 1747
+        width: 52
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d475b30df09ea720800000000000000
+      internalID: 2859382229790192855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_9
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 1771
+        width: 39
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59d668eed49ba570800000000000000
+      internalID: 8479034408557795678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_10
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 1750
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8adf5a51e82cb8a90800000000000000
+      internalID: -7310535654601523800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_11
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 1744
+        width: 49
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae845496ed701360800000000000000
+      internalID: 7138343838666755745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_12
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 1733
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e37310b01250c330800000000000000
+      internalID: 3729070723089789921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_13
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 1753
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f179238fa5f5120800000000000000
+      internalID: 2404740748086288238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_14
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1702
+        width: 62
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66137152cf7a98b0800000000000000
+      internalID: -5144659151750490515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_15
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 1691
+        width: 73
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42e022a4337980c0800000000000000
+      internalID: -4572997276722470325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_16
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 1743
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4624fff8cdaddfad0800000000000000
+      internalID: -2666734763489934748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_17
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 1741
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5edd492a21887db0800000000000000
+      internalID: -4793939785254314401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_18
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 1373
+        width: 276
+        height: 374
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d6ea82fedb53470800000000000000
+      internalID: 8373807917042658589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_19
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 1597
+        width: 239
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7346f3c89e1c4fff0800000000000000
+      internalID: -3164490896022473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_20
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1631
+        width: 57
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762b6471b63e442c0800000000000000
+      internalID: -4448180482843692441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_21
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 1679
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf941b2d9a5c11960800000000000000
+      internalID: 7571049781761493499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_22
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 1565
+        width: 113
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da36cab7bbf26920800000000000000
+      internalID: 2982222669803829972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_23
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 1583
+        width: 127
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cffd3c5069d535c20800000000000000
+      internalID: 3193999459659014140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_24
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1565
+        width: 103
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac43c5f34cfe14d60800000000000000
+      internalID: 7872837249775973578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_25
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 1609
+        width: 49
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7ef3dfd5e39a110800000000000000
+      internalID: 1272616943110580189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_26
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 1634
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f79a21fc1cce0820800000000000000
+      internalID: 2886468835868317686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_27
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 1588
+        width: 84
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e1520d081077850800000000000000
+      internalID: 6374565450325761686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_28
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 1616
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2b25741da0be160800000000000000
+      internalID: 7055745135167058657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_29
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 1562
+        width: 45
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0b4dc382c9f8510800000000000000
+      internalID: 1553632093099307238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_30
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1568
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0424fbbef2fde8be0800000000000000
+      internalID: -1472994631191936448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_31
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1471
+        width: 66
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90339323e52e6960800000000000000
+      internalID: 7597051278905258141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_32
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 1362
+        width: 192
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9066e8c6f58b5700800000000000000
+      internalID: 530164676125155482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_33
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 1488
+        width: 144
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573a655eee82ed510800000000000000
+      internalID: 1575741926141240181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_34
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1497
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c56a99d187152d0800000000000000
+      internalID: -3291717784103920505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_35
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1518
+        width: 46
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b536a9a324ed64f0800000000000000
+      internalID: -833759514172443211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_36
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 1480
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8084e018fdcce10800000000000000
+      internalID: 2219394461770189002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_37
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 1484
+        width: 57
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2df12b1097cec0c0800000000000000
+      internalID: -4553482751480562385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_38
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 1456
+        width: 85
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f9e3174e3db6700800000000000000
+      internalID: 534753958879469382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_39
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1425
+        width: 117
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b28560f032a228e60800000000000000
+      internalID: 7962973421208754219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_40
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 1472
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e82376e95d910f50800000000000000
+      internalID: 6845925918023821539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_41
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 1373
+        width: 164
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29916f7f7df073070800000000000000
+      internalID: 8085949076219500946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_42
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 1249
+        width: 140
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0dacb1418c92e20800000000000000
+      internalID: 3326409788480999635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_43
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 950
+        width: 452
+        height: 475
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67edbecb4363436d0800000000000000
+      internalID: -3011722650668245386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_44
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 1370
+        width: 189
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c7a4cce18c341e0800000000000000
+      internalID: -2214706557134144428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_45
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 1401
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c26a4679d35d5f0800000000000000
+      internalID: -732611643939869692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_46
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 1249
+        width: 38
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b97d4885fbb5230800000000000000
+      internalID: 3628704311683816271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_47
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 929
+        width: 450
+        height: 441
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f26623005380a240800000000000000
+      internalID: 4800981582450418418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_48
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 923
+        width: 441
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4735cbb3a2ad060800000000000000
+      internalID: 6978937008615027940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_49
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1250
+        width: 219
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191564232bec5b7a0800000000000000
+      internalID: -6361951633847987823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_50
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 1250
+        width: 209
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a3bb72fefe4fb10800000000000000
+      internalID: 2014498743784258161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_51
+      rect:
+        serializedVersion: 2
+        x: 1781
+        y: 1290
+        width: 29
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d61bd6c6b32c67b0800000000000000
+      internalID: -5229765799356721456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_52
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 1064
+        width: 208
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98675d40d22dfa40800000000000000
+      internalID: 5403513405960579231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_53
+      rect:
+        serializedVersion: 2
+        x: 1715
+        y: 919
+        width: 292
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df674b06034bff820800000000000000
+      internalID: 2954278000452204285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_54
+      rect:
+        serializedVersion: 2
+        x: 1798
+        y: 1249
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fff1c0826628b0a0800000000000000
+      internalID: -6865695427417473038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_55
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 969
+        width: 50
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50844dd0e6961270800000000000000
+      internalID: 8220924062340513885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_56
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 919
+        width: 127
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63f8406cee3f9820800000000000000
+      internalID: 2927127467762709355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_57
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 469
+        width: 457
+        height: 481
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c043d31bcd0a130800000000000000
+      internalID: 3576100757926317127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_58
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 469
+        width: 447
+        height: 460
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18f3a5ee0964e4a0800000000000000
+      internalID: -6565006844096153574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_59
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 463
+        width: 448
+        height: 460
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911f916c4b60786a0800000000000000
+      internalID: -6447176968070106855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_60
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 460
+        width: 456
+        height: 459
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7baaf77bb72b16b0800000000000000
+      internalID: -5324618448310195333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_61
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 877
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18d9fb2aab2cbc00800000000000000
+      internalID: 917656433958967325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_62
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 885
+        width: 52
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed21945229a5db430800000000000000
+      internalID: 3800293244307837662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_63
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 877
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb45dc869bbadf90800000000000000
+      internalID: -6928018821473809462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_64
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 700
+        width: 133
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf77ebea180c4710800000000000000
+      internalID: 1678725672822341557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_65
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 459
+        width: 111
+        height: 237
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29292b4d34f379770800000000000000
+      internalID: 8617425972560564882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_66
+      rect:
+        serializedVersion: 2
+        x: 1870
+        y: 604
+        width: 75
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35597fb31ed9523a0800000000000000
+      internalID: -6690768080689719981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_67
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 477
+        height: 468
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f2a9442c82bda40800000000000000
+      internalID: 5393949793546022779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_68
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 1
+        width: 470
+        height: 462
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a449f94b6df9ce50800000000000000
+      internalID: 6830268947128468640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_69
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1
+        width: 468
+        height: 459
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169fa7e9241e56e10800000000000000
+      internalID: 2190404470028564833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_70
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 1
+        width: 466
+        height: 457
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dad4e7a59c0882760800000000000000
+      internalID: 7433332787270012333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_71
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 442
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66809fa2508a9c720800000000000000
+      internalID: 2867007377947297894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_72
+      rect:
+        serializedVersion: 2
+        x: 1883
+        y: 283
+        width: 124
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6d105eadc9e8d90800000000000000
+      internalID: -7093559899103045983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Female_vampire_73
+      rect:
+        serializedVersion: 2
+        x: 1883
+        y: 2
+        width: 132
+        height: 279
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a13bb06241c3bf0800000000000000
+      internalID: -343377317949400467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Female_vampire_0: -2783881724341731519
+      Female_vampire_1: 4944720918526364714
+      Female_vampire_10: -7310535654601523800
+      Female_vampire_11: 7138343838666755745
+      Female_vampire_12: 3729070723089789921
+      Female_vampire_13: 2404740748086288238
+      Female_vampire_14: -5144659151750490515
+      Female_vampire_15: -4572997276722470325
+      Female_vampire_16: -2666734763489934748
+      Female_vampire_17: -4793939785254314401
+      Female_vampire_18: 8373807917042658589
+      Female_vampire_19: -3164490896022473
+      Female_vampire_2: 3484627034198881267
+      Female_vampire_20: -4448180482843692441
+      Female_vampire_21: 7571049781761493499
+      Female_vampire_22: 2982222669803829972
+      Female_vampire_23: 3193999459659014140
+      Female_vampire_24: 7872837249775973578
+      Female_vampire_25: 1272616943110580189
+      Female_vampire_26: 2886468835868317686
+      Female_vampire_27: 6374565450325761686
+      Female_vampire_28: 7055745135167058657
+      Female_vampire_29: 1553632093099307238
+      Female_vampire_3: 7303712092760375138
+      Female_vampire_30: -1472994631191936448
+      Female_vampire_31: 7597051278905258141
+      Female_vampire_32: 530164676125155482
+      Female_vampire_33: 1575741926141240181
+      Female_vampire_34: -3291717784103920505
+      Female_vampire_35: -833759514172443211
+      Female_vampire_36: 2219394461770189002
+      Female_vampire_37: -4553482751480562385
+      Female_vampire_38: 534753958879469382
+      Female_vampire_39: 7962973421208754219
+      Female_vampire_4: 7816753879502606494
+      Female_vampire_40: 6845925918023821539
+      Female_vampire_41: 8085949076219500946
+      Female_vampire_42: 3326409788480999635
+      Female_vampire_43: -3011722650668245386
+      Female_vampire_44: -2214706557134144428
+      Female_vampire_45: -732611643939869692
+      Female_vampire_46: 3628704311683816271
+      Female_vampire_47: 4800981582450418418
+      Female_vampire_48: 6978937008615027940
+      Female_vampire_49: -6361951633847987823
+      Female_vampire_5: 7592268754868452943
+      Female_vampire_50: 2014498743784258161
+      Female_vampire_51: -5229765799356721456
+      Female_vampire_52: 5403513405960579231
+      Female_vampire_53: 2954278000452204285
+      Female_vampire_54: -6865695427417473038
+      Female_vampire_55: 8220924062340513885
+      Female_vampire_56: 2927127467762709355
+      Female_vampire_57: 3576100757926317127
+      Female_vampire_58: -6565006844096153574
+      Female_vampire_59: -6447176968070106855
+      Female_vampire_6: -2494913550345346270
+      Female_vampire_60: -5324618448310195333
+      Female_vampire_61: 917656433958967325
+      Female_vampire_62: 3800293244307837662
+      Female_vampire_63: -6928018821473809462
+      Female_vampire_64: 1678725672822341557
+      Female_vampire_65: 8617425972560564882
+      Female_vampire_66: -6690768080689719981
+      Female_vampire_67: 5393949793546022779
+      Female_vampire_68: 6830268947128468640
+      Female_vampire_69: 2190404470028564833
+      Female_vampire_7: -6715865126687274411
+      Female_vampire_70: 7433332787270012333
+      Female_vampire_71: 2867007377947297894
+      Female_vampire_72: -7093559899103045983
+      Female_vampire_73: -343377317949400467
+      Female_vampire_8: 2859382229790192855
+      Female_vampire_9: 8479034408557795678
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

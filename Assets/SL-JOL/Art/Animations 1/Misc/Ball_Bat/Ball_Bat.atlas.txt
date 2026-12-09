@@ -1,0 +1,97 @@
+Ball_Bat.png
+size:1623,387
+filter:Linear,Linear
+pma:true
+Ball
+bounds:2,2,383,383
+Bat
+bounds:631,33,65,119
+offsets:1,1,67,121
+Bat winning/Bat winning_00000
+bounds:1412,28,100,114
+offsets:25,6,125,125
+Bat winning/Bat winning_00001
+bounds:1076,145,117,118
+offsets:8,0,125,125
+rotate:90
+Bat winning/Bat winning_00002
+bounds:722,145,123,115
+offsets:1,0,125,125
+Bat winning/Bat winning_00003
+bounds:1514,34,114,107
+offsets:0,0,125,125
+rotate:90
+Bat winning/Bat winning_00004
+bounds:848,145,118,116
+offsets:0,0,125,125
+Bat winning/Bat winning_00005
+bounds:1196,142,121,121
+offsets:0,0,125,125
+Bat winning/Bat winning_00006
+bounds:698,21,122,122
+offsets:0,2,125,125
+Bat winning/Bat winning_00007
+bounds:513,28,123,116
+offsets:1,9,125,125
+rotate:90
+Bat winning/Bat winning_00008
+bounds:848,263,124,122
+offsets:1,2,125,125
+Bat winning/Bat winning_00009
+bounds:974,264,124,121
+offsets:1,0,125,125
+Bat winning/Bat winning_00010
+bounds:822,21,122,117
+offsets:3,0,125,125
+rotate:90
+Bat winning/Bat winning_00011
+bounds:1301,21,119,109
+offsets:6,0,125,125
+rotate:90
+Bat winning/Bat winning_00012
+bounds:941,21,122,114
+offsets:2,0,125,125
+rotate:90
+Bat winning/Bat winning_00013
+bounds:1353,267,124,118
+offsets:0,0,125,125
+Bat winning/Bat winning_00014
+bounds:1100,265,124,120
+offsets:0,0,125,125
+Bat winning/Bat winning_00015
+bounds:387,28,124,123
+offsets:0,0,125,125
+Bat winning/Bat winning_00016
+bounds:722,262,124,123
+offsets:1,0,125,125
+Bat winning/Bat winning_00017
+bounds:1479,265,120,123
+offsets:5,0,125,125
+rotate:90
+Bat winning/Bat winning_00018
+bounds:1319,144,114,120
+offsets:11,2,125,125
+Bat winning/Bat winning_00019
+bounds:968,145,106,116
+offsets:19,4,125,125
+Bat winning/Bat winning_00020
+bounds:1435,150,113,120
+offsets:12,0,125,125
+rotate:90
+Bat winning/Bat winning_00021
+bounds:1179,21,119,120
+offsets:6,0,125,125
+rotate:90
+Bat winning/Bat winning_00022
+bounds:1057,21,122,120
+offsets:3,0,125,125
+rotate:90
+Bat winning/Bat winning_00023
+bounds:1226,266,125,119
+offsets:0,0,125,125
+Left Wing
+bounds:387,153,166,232
+offsets:0,20,186,252
+Right Wing
+bounds:555,154,165,231
+offsets:22,21,187,252

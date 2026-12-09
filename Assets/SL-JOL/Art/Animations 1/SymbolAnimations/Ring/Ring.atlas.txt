@@ -1,0 +1,11 @@
+Ring.png
+size:462,312
+filter:Linear,Linear
+pma:true
+Ring
+bounds:2,2,308,314
+offsets:1,1,310,316
+rotate:90
+star
+bounds:318,167,142,143
+offsets:9,8,159,159

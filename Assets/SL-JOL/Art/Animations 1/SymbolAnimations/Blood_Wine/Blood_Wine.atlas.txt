@@ -1,0 +1,14 @@
+Blood_Wine.png
+size:380,546
+filter:Linear,Linear
+pma:true
+Blood_Wine
+bounds:2,2,249,334
+offsets:1,1,251,336
+rotate:90
+Shadow
+bounds:2,253,291,376
+offsets:2,2,295,380
+rotate:90
+Swipe
+bounds:338,179,40,72

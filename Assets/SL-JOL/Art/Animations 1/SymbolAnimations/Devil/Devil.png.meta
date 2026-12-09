@@ -1,0 +1,2652 @@
+fileFormatVersion: 2
+guid: 321e4e47288cef746840c79e9d6e3190
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7277215093650894194
+    second: Devil_0
+  - first:
+      213: -2513883589942956498
+    second: Devil_1
+  - first:
+      213: 1711278749698018416
+    second: Devil_2
+  - first:
+      213: -5708855644195467290
+    second: Devil_3
+  - first:
+      213: -4307291951040427295
+    second: Devil_4
+  - first:
+      213: -109024822616777194
+    second: Devil_5
+  - first:
+      213: 3895790221871558181
+    second: Devil_6
+  - first:
+      213: 1439649896819852111
+    second: Devil_7
+  - first:
+      213: 550224007298361382
+    second: Devil_8
+  - first:
+      213: -8602239847490760449
+    second: Devil_9
+  - first:
+      213: 6271950863656059387
+    second: Devil_10
+  - first:
+      213: -7348068618493770857
+    second: Devil_11
+  - first:
+      213: 2113859701075639768
+    second: Devil_12
+  - first:
+      213: -5637221834438769770
+    second: Devil_13
+  - first:
+      213: -4906071339164306637
+    second: Devil_14
+  - first:
+      213: 7868361630665087271
+    second: Devil_15
+  - first:
+      213: -5656070488425128174
+    second: Devil_16
+  - first:
+      213: 2007254186637452987
+    second: Devil_17
+  - first:
+      213: -8444753716328741847
+    second: Devil_18
+  - first:
+      213: 295328566455237470
+    second: Devil_19
+  - first:
+      213: 901859036285057194
+    second: Devil_20
+  - first:
+      213: -7868685803086515048
+    second: Devil_21
+  - first:
+      213: 3752820173850738587
+    second: Devil_22
+  - first:
+      213: -7951739377441127379
+    second: Devil_23
+  - first:
+      213: 6136776179309714207
+    second: Devil_24
+  - first:
+      213: 3548868093287894954
+    second: Devil_25
+  - first:
+      213: 786920416689347063
+    second: Devil_26
+  - first:
+      213: -3822153762519228448
+    second: Devil_27
+  - first:
+      213: 3650614230680689698
+    second: Devil_28
+  - first:
+      213: 174852470741790175
+    second: Devil_29
+  - first:
+      213: -4200154853419677698
+    second: Devil_30
+  - first:
+      213: -4428440304309954075
+    second: Devil_31
+  - first:
+      213: 3040888752832646328
+    second: Devil_32
+  - first:
+      213: 3269356107301611714
+    second: Devil_33
+  - first:
+      213: -2574173514006983506
+    second: Devil_34
+  - first:
+      213: -226485880454643696
+    second: Devil_35
+  - first:
+      213: 775042579486632021
+    second: Devil_36
+  - first:
+      213: 1129343642572702316
+    second: Devil_37
+  - first:
+      213: -338566860043432779
+    second: Devil_38
+  - first:
+      213: 6586539069414774401
+    second: Devil_39
+  - first:
+      213: 6524358494483153499
+    second: Devil_40
+  - first:
+      213: 8748488995961471423
+    second: Devil_41
+  - first:
+      213: -4510503961149354048
+    second: Devil_42
+  - first:
+      213: -5398583899822505111
+    second: Devil_43
+  - first:
+      213: -7840265360177544941
+    second: Devil_44
+  - first:
+      213: -4411111733613836771
+    second: Devil_45
+  - first:
+      213: 1154192231983747989
+    second: Devil_46
+  - first:
+      213: 7814894834422345113
+    second: Devil_47
+  - first:
+      213: 6379145911198465609
+    second: Devil_48
+  - first:
+      213: 1537421733745187997
+    second: Devil_49
+  - first:
+      213: -5869972743829705918
+    second: Devil_50
+  - first:
+      213: -245797232474373162
+    second: Devil_51
+  - first:
+      213: -1397880935312918889
+    second: Devil_52
+  - first:
+      213: 8878912756590842536
+    second: Devil_53
+  - first:
+      213: 2337440998347543642
+    second: Devil_54
+  - first:
+      213: -28818549730088307
+    second: Devil_55
+  - first:
+      213: 430886446543249455
+    second: Devil_56
+  - first:
+      213: -3499950687679148832
+    second: Devil_57
+  - first:
+      213: 1446976403061611972
+    second: Devil_58
+  - first:
+      213: 8592800961464787063
+    second: Devil_59
+  - first:
+      213: -337669879303542586
+    second: Devil_60
+  - first:
+      213: -423233627138924936
+    second: Devil_61
+  - first:
+      213: 8553425312240083075
+    second: Devil_62
+  - first:
+      213: -2845355111373731989
+    second: Devil_63
+  - first:
+      213: -4549086363142104868
+    second: Devil_64
+  - first:
+      213: 1422924381871220049
+    second: Devil_65
+  - first:
+      213: -7085236717338759402
+    second: Devil_66
+  - first:
+      213: -8732420961433716157
+    second: Devil_67
+  - first:
+      213: 2631046953206239488
+    second: Devil_68
+  - first:
+      213: 3805859606949024284
+    second: Devil_69
+  - first:
+      213: -1005919507933238625
+    second: Devil_70
+  - first:
+      213: 6361024448189302931
+    second: Devil_71
+  - first:
+      213: 3553594649738274901
+    second: Devil_72
+  - first:
+      213: 6098528157305680237
+    second: Devil_73
+  - first:
+      213: 4256190489457562651
+    second: Devil_74
+  - first:
+      213: 4492856240603090631
+    second: Devil_75
+  - first:
+      213: 1852938951226330390
+    second: Devil_76
+  - first:
+      213: -3158324595906398589
+    second: Devil_77
+  - first:
+      213: 6047725348046546978
+    second: Devil_78
+  - first:
+      213: 3309701236335574438
+    second: Devil_79
+  - first:
+      213: 7728149480095620066
+    second: Devil_80
+  - first:
+      213: 5842364869988994404
+    second: Devil_81
+  - first:
+      213: -540102287471347402
+    second: Devil_82
+  - first:
+      213: 8560754128734650136
+    second: Devil_83
+  - first:
+      213: -6602414671333064138
+    second: Devil_84
+  - first:
+      213: -255051295771702397
+    second: Devil_85
+  - first:
+      213: -5554726895270988962
+    second: Devil_86
+  - first:
+      213: 4211437290334173738
+    second: Devil_87
+  - first:
+      213: 8662952046484985566
+    second: Devil_88
+  - first:
+      213: 6625045488324558687
+    second: Devil_89
+  - first:
+      213: 8569979332961766618
+    second: Devil_90
+  - first:
+      213: -2675697088390186017
+    second: Devil_91
+  - first:
+      213: 602262554507729903
+    second: Devil_92
+  - first:
+      213: 20433229740260886
+    second: Devil_93
+  - first:
+      213: -6991788926742234711
+    second: Devil_94
+  - first:
+      213: -2146128305702501280
+    second: Devil_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Devil_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 835
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27d2c23429cddf460800000000000000
+      internalID: 7277215093650894194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 835
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e24cea134ec1dd0800000000000000
+      internalID: -2513883589942956498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_2
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 844
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ccc63c4feafb710800000000000000
+      internalID: 1711278749698018416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_3
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 802
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efceb5d90216c0b0800000000000000
+      internalID: -5708855644195467290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_4
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 844
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea0652aacc6934c0800000000000000
+      internalID: -4307291951040427295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_5
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 802
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e1a30608aac7ef0800000000000000
+      internalID: -109024822616777194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_6
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 787
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e2816e090a01630800000000000000
+      internalID: 3895790221871558181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_7
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 822
+        width: 43
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4300ec14f9aaf310800000000000000
+      internalID: 1439649896819852111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 791
+        width: 57
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62829e5c1d9c2a700800000000000000
+      internalID: 550224007298361382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 760
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff05a917f64be9880800000000000000
+      internalID: -8602239847490760449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_10
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 791
+        width: 57
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf18cec84127a0750800000000000000
+      internalID: 6271950863656059387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_11
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 760
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793cb71f58a660a90800000000000000
+      internalID: -7348068618493770857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_12
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 777
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd70abc230f55d10800000000000000
+      internalID: 2113859701075639768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_13
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 777
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693833edb9094c1b0800000000000000
+      internalID: -5637221834438769770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_14
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 764
+        width: 43
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333f26a4c122aebb0800000000000000
+      internalID: -4906071339164306637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_15
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 747
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7291b18f639023d60800000000000000
+      internalID: 7868361630665087271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_16
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 747
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f99d0abd99181b0800000000000000
+      internalID: -5656070488425128174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_17
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 729
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6e0704c033bdb10800000000000000
+      internalID: 2007254186637452987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_18
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 761
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924c09abc353eca80800000000000000
+      internalID: -8444753716328741847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_19
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 761
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5bf69734c7391400800000000000000
+      internalID: 295328566455237470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_20
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 729
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa83f37e30c048c00800000000000000
+      internalID: 901859036285057194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_21
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 725
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8947ed1c3ffccc290800000000000000
+      internalID: -7868685803086515048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_22
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 751
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ffa489012b41430800000000000000
+      internalID: 3752820173850738587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_23
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 751
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24c2259a2fb5a190800000000000000
+      internalID: -7951739377441127379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_24
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 715
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b95d9cb653a2550800000000000000
+      internalID: 6136776179309714207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_25
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 715
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf84276abc104130800000000000000
+      internalID: 3548868093287894954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_26
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 716
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9554f13f3bbea00800000000000000
+      internalID: 786920416689347063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_27
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 716
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ef5e14576bf4fac0800000000000000
+      internalID: -3822153762519228448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_28
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 735
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c55bf0d4699a230800000000000000
+      internalID: 3650614230680689698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_29
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 702
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdde9ae45633d6200800000000000000
+      internalID: 174852470741790175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_30
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 702
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef789480a6d06b5c0800000000000000
+      internalID: -4200154853419677698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_31
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 683
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9159091050b82c0800000000000000
+      internalID: -4428440304309954075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_32
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 683
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc021a9538633a20800000000000000
+      internalID: 3040888752832646328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_33
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 706
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c867fbce061f5d20800000000000000
+      internalID: 3269356107301611714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_34
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 682
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac056bd3d2b64cd0800000000000000
+      internalID: -2574173514006983506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_35
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 706
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0100cdcaa4c5bdcf0800000000000000
+      internalID: -226485880454643696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_36
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 682
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5586a14ae1181ca00800000000000000
+      internalID: 775042579486632021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_37
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 706
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6244e43f0c3caf00800000000000000
+      internalID: 1129343642572702316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_38
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 698
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc446e0c3b2d4bf0800000000000000
+      internalID: -338566860043432779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_39
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 656
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18613bbf266186b50800000000000000
+      internalID: 6586539069414774401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_40
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 656
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5288f2bb7d2b8a50800000000000000
+      internalID: 6524358494483153499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_41
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 624
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb182bde360e86970800000000000000
+      internalID: 8748488995961471423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_42
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 670
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf43b58b887761c0800000000000000
+      internalID: -4510503961149354048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_43
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 624
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963cfe8cb806415b0800000000000000
+      internalID: -5398583899822505111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_44
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 670
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31141d5c138c13390800000000000000
+      internalID: -7840265360177544941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_45
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 656
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16c365df3598c2c0800000000000000
+      internalID: -4411111733613836771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_46
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 656
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59318e548b3840010800000000000000
+      internalID: 1154192231983747989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_47
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 662
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d67c26275147c60800000000000000
+      internalID: 7814894834422345113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_48
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 610
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ebe577867478850800000000000000
+      internalID: 6379145911198465609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_49
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 610
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9cd8d5dbe4065510800000000000000
+      internalID: 1537421733745187997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_50
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 630
+        width: 36
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b2ec2d3eaa98ea0800000000000000
+      internalID: -5869972743829705918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_51
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 630
+        width: 36
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3479728b0c69cf0800000000000000
+      internalID: -245797232474373162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_52
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 636
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796f16412bab99ce0800000000000000
+      internalID: -1397880935312918889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_53
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 563
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a218401c1c383b70800000000000000
+      internalID: 8878912756590842536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_54
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 563
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5490f52432407020800000000000000
+      internalID: 2337440998347543642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_55
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 589
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a65648ead999ff0800000000000000
+      internalID: -28818549730088307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_56
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 589
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20adb0b0f0daf500800000000000000
+      internalID: 430886446543249455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_57
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 603
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ec0081a46dad6fc0800000000000000
+      internalID: -3499950687679148832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_58
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 569
+        width: 45
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd1cd64f51b41410800000000000000
+      internalID: 1446976403061611972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_59
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 603
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7706eb5a2f2cf3770800000000000000
+      internalID: 8592800961464787063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_60
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 569
+        width: 45
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c863c8a80b505bf0800000000000000
+      internalID: -337669879303542586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_61
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 603
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e526d224f502af0800000000000000
+      internalID: -423233627138924936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_62
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 530
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380a7e4e00fd3b670800000000000000
+      internalID: 8553425312240083075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_63
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 577
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b670abef9944388d0800000000000000
+      internalID: -2845355111373731989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_64
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 577
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd857580e066ed0c0800000000000000
+      internalID: -4549086363142104868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_65
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 530
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1552da3bf2e3fb310800000000000000
+      internalID: 1422924381871220049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_66
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 516
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61fe779aebe2cad90800000000000000
+      internalID: -7085236717338759402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_67
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 516
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a7194e66530d680800000000000000
+      internalID: -8732420961433716157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_68
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 534
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0015b39934b538420800000000000000
+      internalID: 2631046953206239488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_69
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 498
+        width: 48
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c125431f52121d430800000000000000
+      internalID: 3805859606949024284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_70
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 534
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ae00189814a02f0800000000000000
+      internalID: -1005919507933238625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_71
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 498
+        width: 48
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39806e19806e64850800000000000000
+      internalID: 6361024448189302931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_72
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 469
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558e0659187e05130800000000000000
+      internalID: 3553594649738274901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_73
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 469
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d613ce43c0352a450800000000000000
+      internalID: 6098528157305680237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_74
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 483
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14938c23b6011b30800000000000000
+      internalID: 4256190489457562651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_75
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 436
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce4b0852f4d95e30800000000000000
+      internalID: 4492856240603090631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_76
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 483
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d845aa826f6b910800000000000000
+      internalID: 1852938951226330390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_77
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 436
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386be9773806b24d0800000000000000
+      internalID: -3158324595906398589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_78
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 460
+        width: 49
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228a07d6926dde350800000000000000
+      internalID: 6047725348046546978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_79
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 460
+        width: 49
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adf3782dbb6eed20800000000000000
+      internalID: 3309701236335574438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_80
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 422
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb1834b107ef3b60800000000000000
+      internalID: 7728149480095620066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_81
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 422
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d4ae325ef341150800000000000000
+      internalID: 5842364869988994404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_82
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 389
+        width: 62
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639f4e4c4db2188f0800000000000000
+      internalID: -540102287471347402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_83
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 389
+        width: 62
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81fffa4f588edc670800000000000000
+      internalID: 8560754128734650136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_84
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 433
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6328d5766d28f54a0800000000000000
+      internalID: -6602414671333064138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_85
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 405
+        width: 41
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b4604a230e57cf0800000000000000
+      internalID: -255051295771702397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_86
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 433
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e537017a155a9e2b0800000000000000
+      internalID: -5554726895270988962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_87
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 405
+        width: 41
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ab33407e7027a30800000000000000
+      internalID: 4211437290334173738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_88
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 342
+        width: 133
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed61bfcecfcf83870800000000000000
+      internalID: 8662952046484985566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_89
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 342
+        width: 62
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5fb36845c3e0fb50800000000000000
+      internalID: 6625045488324558687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_90
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 342
+        width: 62
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc00a13cceaee670800000000000000
+      internalID: 8569979332961766618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_91
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 374
+        width: 42
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdbb4ffaca30edad0800000000000000
+      internalID: -2675697088390186017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_92
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 342
+        width: 43
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febd3f63a9aab5800800000000000000
+      internalID: 602262554507729903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_93
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 374
+        width: 42
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e38480ae7984000800000000000000
+      internalID: 20433229740260886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_94
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 342
+        width: 43
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9f405e30d28fe90800000000000000
+      internalID: -6991788926742234711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_95
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 347
+        height: 341
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06401383dab6732e0800000000000000
+      internalID: -2146128305702501280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Devil_0: 7277215093650894194
+      Devil_1: -2513883589942956498
+      Devil_10: 6271950863656059387
+      Devil_11: -7348068618493770857
+      Devil_12: 2113859701075639768
+      Devil_13: -5637221834438769770
+      Devil_14: -4906071339164306637
+      Devil_15: 7868361630665087271
+      Devil_16: -5656070488425128174
+      Devil_17: 2007254186637452987
+      Devil_18: -8444753716328741847
+      Devil_19: 295328566455237470
+      Devil_2: 1711278749698018416
+      Devil_20: 901859036285057194
+      Devil_21: -7868685803086515048
+      Devil_22: 3752820173850738587
+      Devil_23: -7951739377441127379
+      Devil_24: 6136776179309714207
+      Devil_25: 3548868093287894954
+      Devil_26: 786920416689347063
+      Devil_27: -3822153762519228448
+      Devil_28: 3650614230680689698
+      Devil_29: 174852470741790175
+      Devil_3: -5708855644195467290
+      Devil_30: -4200154853419677698
+      Devil_31: -4428440304309954075
+      Devil_32: 3040888752832646328
+      Devil_33: 3269356107301611714
+      Devil_34: -2574173514006983506
+      Devil_35: -226485880454643696
+      Devil_36: 775042579486632021
+      Devil_37: 1129343642572702316
+      Devil_38: -338566860043432779
+      Devil_39: 6586539069414774401
+      Devil_4: -4307291951040427295
+      Devil_40: 6524358494483153499
+      Devil_41: 8748488995961471423
+      Devil_42: -4510503961149354048
+      Devil_43: -5398583899822505111
+      Devil_44: -7840265360177544941
+      Devil_45: -4411111733613836771
+      Devil_46: 1154192231983747989
+      Devil_47: 7814894834422345113
+      Devil_48: 6379145911198465609
+      Devil_49: 1537421733745187997
+      Devil_5: -109024822616777194
+      Devil_50: -5869972743829705918
+      Devil_51: -245797232474373162
+      Devil_52: -1397880935312918889
+      Devil_53: 8878912756590842536
+      Devil_54: 2337440998347543642
+      Devil_55: -28818549730088307
+      Devil_56: 430886446543249455
+      Devil_57: -3499950687679148832
+      Devil_58: 1446976403061611972
+      Devil_59: 8592800961464787063
+      Devil_6: 3895790221871558181
+      Devil_60: -337669879303542586
+      Devil_61: -423233627138924936
+      Devil_62: 8553425312240083075
+      Devil_63: -2845355111373731989
+      Devil_64: -4549086363142104868
+      Devil_65: 1422924381871220049
+      Devil_66: -7085236717338759402
+      Devil_67: -8732420961433716157
+      Devil_68: 2631046953206239488
+      Devil_69: 3805859606949024284
+      Devil_7: 1439649896819852111
+      Devil_70: -1005919507933238625
+      Devil_71: 6361024448189302931
+      Devil_72: 3553594649738274901
+      Devil_73: 6098528157305680237
+      Devil_74: 4256190489457562651
+      Devil_75: 4492856240603090631
+      Devil_76: 1852938951226330390
+      Devil_77: -3158324595906398589
+      Devil_78: 6047725348046546978
+      Devil_79: 3309701236335574438
+      Devil_8: 550224007298361382
+      Devil_80: 7728149480095620066
+      Devil_81: 5842364869988994404
+      Devil_82: -540102287471347402
+      Devil_83: 8560754128734650136
+      Devil_84: -6602414671333064138
+      Devil_85: -255051295771702397
+      Devil_86: -5554726895270988962
+      Devil_87: 4211437290334173738
+      Devil_88: 8662952046484985566
+      Devil_89: 6625045488324558687
+      Devil_9: -8602239847490760449
+      Devil_90: 8569979332961766618
+      Devil_91: -2675697088390186017
+      Devil_92: 602262554507729903
+      Devil_93: 20433229740260886
+      Devil_94: -6991788926742234711
+      Devil_95: -2146128305702501280
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

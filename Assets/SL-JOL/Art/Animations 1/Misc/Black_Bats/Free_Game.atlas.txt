@@ -1,0 +1,11 @@
+Free_Game.png
+size:168,217
+filter:Linear,Linear
+pma:true
+Body
+bounds:121,21,45,57
+offsets:1,1,47,59
+L_Wing
+bounds:2,80,152,135
+R_Wing
+bounds:2,2,117,76

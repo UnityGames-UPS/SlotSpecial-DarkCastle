@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 36055bc4f2dc1734b95e98f2ba745fd7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -759048714341248703
+    second: Ball_Bat_0
+  - first:
+      213: 8427577548893074997
+    second: Ball_Bat_1
+  - first:
+      213: 6607757002766003767
+    second: Ball_Bat_2
+  - first:
+      213: 5628901274002073606
+    second: Ball_Bat_3
+  - first:
+      213: 5076176719662763947
+    second: Ball_Bat_4
+  - first:
+      213: 6897831008199811406
+    second: Ball_Bat_5
+  - first:
+      213: 5237970778197474738
+    second: Ball_Bat_6
+  - first:
+      213: 3030518929296593071
+    second: Ball_Bat_7
+  - first:
+      213: -7458302035648308519
+    second: Ball_Bat_8
+  - first:
+      213: -3545244669204143763
+    second: Ball_Bat_9
+  - first:
+      213: 7294021240250509498
+    second: Ball_Bat_10
+  - first:
+      213: 6974668784189049426
+    second: Ball_Bat_11
+  - first:
+      213: 1692428704637375137
+    second: Ball_Bat_12
+  - first:
+      213: -1462329952059502940
+    second: Ball_Bat_13
+  - first:
+      213: 1031255563033439296
+    second: Ball_Bat_14
+  - first:
+      213: 6073993172170987624
+    second: Ball_Bat_15
+  - first:
+      213: -7352869090367997165
+    second: Ball_Bat_16
+  - first:
+      213: 3613072189461795945
+    second: Ball_Bat_17
+  - first:
+      213: 8921265950413834819
+    second: Ball_Bat_18
+  - first:
+      213: -1937630390072823874
+    second: Ball_Bat_19
+  - first:
+      213: 654565180143538585
+    second: Ball_Bat_20
+  - first:
+      213: -8836890735471901611
+    second: Ball_Bat_21
+  - first:
+      213: -5381091711181852336
+    second: Ball_Bat_22
+  - first:
+      213: -8058459671714403310
+    second: Ball_Bat_23
+  - first:
+      213: -7999400270157755761
+    second: Ball_Bat_24
+  - first:
+      213: -4562393289537896718
+    second: Ball_Bat_25
+  - first:
+      213: -2936515592168659397
+    second: Ball_Bat_26
+  - first:
+      213: 2834371971211391945
+    second: Ball_Bat_27
+  - first:
+      213: -4208854427179288774
+    second: Ball_Bat_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ball_Bat_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 371
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141197647315775f0800000000000000
+      internalID: -759048714341248703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 2
+        width: 365
+        height: 364
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53634d62125c4f470800000000000000
+      internalID: 8427577548893074997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_2
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 235
+        width: 126
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ea7ff0cf773bb50800000000000000
+      internalID: 6607757002766003767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_3
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 235
+        width: 118
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60823a0b2efdd1e40800000000000000
+      internalID: 5628901274002073606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_4
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 234
+        width: 67
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf4b90f4d3327640800000000000000
+      internalID: 5076176719662763947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_5
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 243
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41ac6471c40abf50800000000000000
+      internalID: 6897831008199811406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_6
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 243
+        width: 119
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd365abba201b840800000000000000
+      internalID: 5237970778197474738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_7
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 243
+        width: 116
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa012d9e8e09e0a20800000000000000
+      internalID: 3030518929296593071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_8
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 243
+        width: 122
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da1c9970d9ce7890800000000000000
+      internalID: -7458302035648308519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_9
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 246
+        width: 122
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d616d32c1c2cccec0800000000000000
+      internalID: -3545244669204143763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_10
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 123
+        width: 123
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab829413ca1993560800000000000000
+      internalID: 7294021240250509498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_11
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 246
+        width: 111
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a089b4e400bc060800000000000000
+      internalID: 6974668784189049426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_12
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 244
+        width: 102
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2d593a0f6bc7710800000000000000
+      internalID: 1692428704637375137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_13
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 238
+        width: 109
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ae441708a2c4bbe0800000000000000
+      internalID: -1462329952059502940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_14
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 2
+        width: 163
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ce0438871cf4e00800000000000000
+      internalID: 1031255563033439296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_15
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 1
+        width: 163
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8685663db982b4450800000000000000
+      internalID: 6073993172170987624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_16
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 126
+        width: 125
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b7aacf48c55f990800000000000000
+      internalID: -7352869090367997165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_17
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1
+        width: 126
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96496b07306342230800000000000000
+      internalID: 3613072189461795945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_18
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 125
+        width: 120
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a44317d14becb70800000000000000
+      internalID: 8921265950413834819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_19
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 125
+        width: 108
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf25bd1d672c15e0800000000000000
+      internalID: -1937630390072823874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_20
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 124
+        width: 120
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9919bc4309b751900800000000000000
+      internalID: 654565180143538585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_21
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 122
+        width: 116
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554c14922be0d5580800000000000000
+      internalID: -8836890735471901611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_22
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 123
+        width: 122
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051f43359958255b0800000000000000
+      internalID: -5381091711181852336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_23
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 1
+        width: 126
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ce6a6cf999a2090800000000000000
+      internalID: -8058459671714403310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_24
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 1
+        width: 126
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a451146db6cf090800000000000000
+      internalID: -7999400270157755761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_25
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 1
+        width: 126
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2feb77bc97f1fa0c0800000000000000
+      internalID: -4562393289537896718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_26
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 1
+        width: 127
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36246390a66f37d0800000000000000
+      internalID: -2936515592168659397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_27
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 1
+        width: 126
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3f0696a46b55720800000000000000
+      internalID: 2834371971211391945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ball_Bat_28
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 1
+        width: 125
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37f5aca2352795c0800000000000000
+      internalID: -4208854427179288774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ball_Bat_0: -759048714341248703
+      Ball_Bat_1: 8427577548893074997
+      Ball_Bat_10: 7294021240250509498
+      Ball_Bat_11: 6974668784189049426
+      Ball_Bat_12: 1692428704637375137
+      Ball_Bat_13: -1462329952059502940
+      Ball_Bat_14: 1031255563033439296
+      Ball_Bat_15: 6073993172170987624
+      Ball_Bat_16: -7352869090367997165
+      Ball_Bat_17: 3613072189461795945
+      Ball_Bat_18: 8921265950413834819
+      Ball_Bat_19: -1937630390072823874
+      Ball_Bat_2: 6607757002766003767
+      Ball_Bat_20: 654565180143538585
+      Ball_Bat_21: -8836890735471901611
+      Ball_Bat_22: -5381091711181852336
+      Ball_Bat_23: -8058459671714403310
+      Ball_Bat_24: -7999400270157755761
+      Ball_Bat_25: -4562393289537896718
+      Ball_Bat_26: -2936515592168659397
+      Ball_Bat_27: 2834371971211391945
+      Ball_Bat_28: -4208854427179288774
+      Ball_Bat_3: 5628901274002073606
+      Ball_Bat_4: 5076176719662763947
+      Ball_Bat_5: 6897831008199811406
+      Ball_Bat_6: 5237970778197474738
+      Ball_Bat_7: 3030518929296593071
+      Ball_Bat_8: -7458302035648308519
+      Ball_Bat_9: -3545244669204143763
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

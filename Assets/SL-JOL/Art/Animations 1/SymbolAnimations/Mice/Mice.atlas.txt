@@ -1,0 +1,69 @@
+Mice.png
+size:931,396
+filter:Linear,Linear
+pma:true
+BG
+bounds:381,117,324,277
+offsets:1,1,326,279
+Frame
+bounds:2,56,377,338
+offsets:1,1,379,340
+L_Teeth
+bounds:296,9,57,45
+offsets:1,1,59,47
+L_ear
+bounds:74,15,39,80
+rotate:90
+L_eye
+bounds:74,4,7,9
+offsets:1,1,9,11
+R_ear
+bounds:597,21,89,94
+R_eye
+bounds:355,39,18,15
+offsets:1,1,20,17
+U_Teeth
+bounds:156,10,68,44
+offsets:1,1,70,46
+back foot
+bounds:801,16,70,64
+offsets:1,1,72,66
+rotate:90
+back foot 2
+bounds:226,12,68,42
+offsets:1,1,70,44
+body
+bounds:707,233,165,161
+offsets:1,0,166,161
+face
+bounds:707,88,143,159
+offsets:0,0,173,159
+rotate:90
+front foot
+bounds:868,148,83,61
+offsets:1,1,85,63
+rotate:90
+front foot 2
+bounds:2,2,70,52
+offsets:1,1,72,54
+front leg
+bounds:688,13,73,111
+offsets:0,29,83,140
+rotate:90
+front leg 2
+bounds:868,66,54,80
+offsets:1,1,55,81
+much
+bounds:874,246,148,41
+offsets:11,2,170,44
+rotate:90
+nose
+bounds:688,94,21,17
+offsets:1,1,23,19
+rotate:90
+tail
+bounds:381,21,94,214
+rotate:90
+tongue
+bounds:867,20,54,44
+offsets:1,1,56,46

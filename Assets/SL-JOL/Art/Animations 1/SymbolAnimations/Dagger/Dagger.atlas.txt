@@ -1,0 +1,15 @@
+Dagger.png
+size:406,303
+filter:Linear,Linear
+pma:true
+Dagger
+bounds:2,21,226,280
+offsets:1,1,228,282
+Shadow
+bounds:230,146,155,174
+offsets:2,3,166,186
+rotate:90
+star
+bounds:230,2,142,143
+offsets:9,8,159,159
+rotate:90

@@ -1,0 +1,140 @@
+Devil.png
+size:353,885
+filter:Linear,Linear
+pma:true
+Devil eyes/Devil eyes_00000
+bounds:297,122,43,11
+offsets:41,41,125,100
+Devil eyes/Devil eyes_00001
+bounds:305,135,43,13
+offsets:41,40,125,100
+rotate:90
+Devil eyes/Devil eyes_00002
+bounds:252,161,51,17
+offsets:37,38,125,100
+Devil eyes/Devil eyes_00003
+bounds:331,224,57,20
+offsets:34,37,125,100
+rotate:90
+Devil eyes/Devil eyes_00004
+bounds:252,180,61,22
+offsets:32,36,125,100
+Devil eyes/Devil eyes_00005
+bounds:323,157,65,23
+offsets:30,36,125,100
+rotate:90
+Devil eyes/Devil eyes_00006
+bounds:252,204,69,24
+offsets:28,36,125,100
+Devil eyes/Devil eyes_00007
+bounds:252,230,73,24
+offsets:26,36,125,100
+Devil eyes/Devil eyes_00008
+bounds:252,256,77,25
+offsets:24,36,125,100
+Devil eyes/Devil eyes_00009
+bounds:262,426,79,25
+offsets:23,36,125,100
+Devil eyes/Devil eyes_00010
+bounds:262,453,83,26
+offsets:21,36,125,100
+Devil eyes/Devil eyes_00011
+bounds:262,481,85,29
+offsets:20,36,125,100
+Devil eyes/Devil eyes_00012
+bounds:262,512,87,30
+offsets:19,36,125,100
+Devil eyes/Devil eyes_00013
+bounds:252,283,91,32
+offsets:17,36,125,100
+Devil eyes/Devil eyes_00014
+bounds:252,317,95,33
+offsets:15,36,125,100
+Devil eyes/Devil eyes_00015
+bounds:252,352,97,34
+offsets:14,36,125,100
+Devil eyes/Devil eyes_00016
+bounds:252,388,99,36
+offsets:13,36,125,100
+Devil eyes/Devil eyes_00017
+bounds:109,2,103,38
+offsets:11,35,125,100
+Devil eyes/Devil eyes_00018
+bounds:2,11,105,38
+offsets:10,36,125,100
+Devil eyes/Devil eyes_00019
+bounds:119,42,109,40
+offsets:8,36,125,100
+Devil eyes/Devil eyes_00020
+bounds:297,9,111,41
+offsets:7,36,125,100
+rotate:90
+Devil eyes/Devil eyes_00021
+bounds:2,51,115,42
+offsets:5,36,125,100
+Devil eyes/Devil eyes_00022
+bounds:252,40,119,43
+offsets:3,36,125,100
+rotate:90
+Devil eyes/Devil eyes_00023
+bounds:2,417,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00024
+bounds:2,230,123,44
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00025
+bounds:127,216,123,44
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00026
+bounds:2,184,123,44
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00027
+bounds:127,403,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00028
+bounds:2,370,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00029
+bounds:127,356,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00030
+bounds:135,497,125,45
+offsets:0,36,125,100
+Devil eyes/Devil eyes_00031
+bounds:135,450,125,45
+offsets:0,36,125,100
+Devil eyes/Devil eyes_00032
+bounds:2,323,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00033
+bounds:127,309,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00034
+bounds:2,276,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00035
+bounds:127,262,123,45
+offsets:1,36,125,100
+Devil eyes/Devil eyes_00036
+bounds:127,170,123,44
+offsets:1,37,125,100
+Devil eyes/Devil eyes_00037
+bounds:2,139,123,43
+offsets:1,38,125,100
+Devil eyes/Devil eyes_00038
+bounds:127,125,123,43
+offsets:1,39,125,100
+Devil eyes/Devil eyes_00039
+bounds:2,95,123,42
+offsets:1,40,125,100
+Devil eyes/Devil eyes_00040
+bounds:127,84,123,39
+offsets:1,41,125,100
+Mouth
+bounds:2,464,78,131
+offsets:1,1,80,133
+rotate:90
+Skull
+bounds:2,544,339,345
+offsets:1,5,341,351
+rotate:90

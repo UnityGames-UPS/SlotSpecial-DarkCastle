@@ -1,0 +1,145 @@
+Candle.png
+size:611,299
+filter:Linear,Linear
+pma:true
+1
+bounds:459,34,33,56
+rotate:90
+2
+bounds:2,3,43,70
+rotate:90
+3
+bounds:397,3,29,55
+offsets:0,1,29,56
+rotate:90
+Candle flame/Candle flame_00000
+bounds:509,3,29,52
+offsets:24,12,78,76
+rotate:90
+Candle flame/Candle flame_00001
+bounds:517,34,32,57
+offsets:23,9,78,76
+rotate:90
+Candle flame/Candle flame_00002
+bounds:397,34,34,60
+offsets:22,8,78,76
+rotate:90
+Candle flame/Candle flame_00003
+bounds:534,68,36,64
+offsets:21,6,78,76
+rotate:90
+Candle flame/Candle flame_00004
+bounds:467,69,35,65
+offsets:22,6,78,76
+rotate:90
+Candle flame/Candle flame_00005
+bounds:399,70,35,66
+offsets:22,6,78,76
+rotate:90
+Candle flame/Candle flame_00006
+bounds:401,222,36,68
+offsets:22,5,78,76
+rotate:90
+Candle flame/Candle flame_00007
+bounds:471,222,36,68
+offsets:22,4,78,76
+rotate:90
+Candle flame/Candle flame_00008
+bounds:361,230,38,67
+offsets:21,4,78,76
+Candle flame/Candle flame_00009
+bounds:74,8,38,68
+offsets:20,4,78,76
+rotate:90
+Candle flame/Candle flame_00010
+bounds:321,158,38,68
+offsets:20,4,78,76
+Candle flame/Candle flame_00011
+bounds:537,144,37,66
+offsets:21,5,78,76
+rotate:90
+Candle flame/Candle flame_00012
+bounds:144,9,37,68
+offsets:21,4,78,76
+rotate:90
+Candle flame/Candle flame_00013
+bounds:321,88,37,68
+offsets:21,4,78,76
+Candle flame/Candle flame_00014
+bounds:399,183,37,67
+offsets:21,5,78,76
+rotate:90
+Candle flame/Candle flame_00015
+bounds:399,145,36,67
+offsets:22,5,78,76
+rotate:90
+Candle flame/Candle flame_00016
+bounds:468,183,37,67
+offsets:22,5,78,76
+rotate:90
+Candle flame/Candle flame_00017
+bounds:361,159,36,69
+offsets:22,4,78,76
+Candle flame/Candle flame_00018
+bounds:321,228,38,69
+offsets:21,4,78,76
+Candle flame/Candle flame_00019
+bounds:401,260,37,68
+offsets:21,4,78,76
+rotate:90
+Candle flame/Candle flame_00020
+bounds:360,90,37,66
+offsets:21,4,78,76
+Candle flame/Candle flame_00021
+bounds:468,144,37,67
+offsets:21,4,78,76
+rotate:90
+Candle flame/Candle flame_00022
+bounds:399,107,36,67
+offsets:22,4,78,76
+rotate:90
+Candle flame/Candle flame_00023
+bounds:468,106,36,67
+offsets:22,4,78,76
+rotate:90
+Candle flame/Candle flame_00024
+bounds:214,10,36,69
+offsets:22,4,78,76
+rotate:90
+Candle flame/Candle flame_00025
+bounds:471,260,37,68
+offsets:22,4,78,76
+rotate:90
+Candle flame/Candle flame_00026
+bounds:541,260,37,68
+offsets:22,4,78,76
+rotate:90
+Candle flame/Candle flame_00027
+bounds:537,183,36,68
+offsets:22,4,78,76
+rotate:90
+Candle flame/Candle flame_00028
+bounds:541,221,37,68
+offsets:21,4,78,76
+rotate:90
+Candle flame/Candle flame_00029
+bounds:537,106,36,67
+offsets:21,4,78,76
+rotate:90
+Candle flame/Candle flame_00030
+bounds:321,22,36,64
+offsets:21,6,78,76
+Candle flame/Candle flame_00031
+bounds:359,25,36,61
+offsets:21,7,78,76
+Candle flame/Candle flame_00032
+bounds:576,9,32,57
+offsets:23,9,78,76
+Candle flame/Candle flame_00033
+bounds:454,2,30,53
+offsets:24,12,78,76
+rotate:90
+Stand
+bounds:2,48,249,317
+offsets:1,1,251,319
+rotate:90
