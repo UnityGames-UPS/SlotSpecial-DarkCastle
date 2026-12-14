@@ -177,10 +177,10 @@ TextureImporter:
         serializedVersion: 2
         x: 10
         y: 106
-        width: 33
+        width: 171
         height: 74
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -194,103 +194,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TEXT_6 1_1
-      rect:
-        serializedVersion: 2
-        x: 45
-        y: 107
-        width: 29
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d9c6d4185dabdfea0800000000000000
-      internalID: -5837304115842159459
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_2
-      rect:
-        serializedVersion: 2
-        x: 76
-        y: 107
-        width: 37
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 87a5ca476dcd45220800000000000000
-      internalID: 2473844908971809400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_3
-      rect:
-        serializedVersion: 2
-        x: 115
-        y: 107
-        width: 35
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cb5b3e1d3a90ae5a0800000000000000
-      internalID: -6491365313695468100
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_4
-      rect:
-        serializedVersion: 2
-        x: 152
-        y: 107
-        width: 29
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8cb110ab07ffb700800000000000000
-      internalID: 558436508119448715
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: TEXT_6 1_5
       rect:
         serializedVersion: 2
         x: 10
-        y: 18
-        width: 33
-        height: 74
+        y: 16
+        width: 225
+        height: 76
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -299,138 +211,6 @@ TextureImporter:
       bones: []
       spriteID: c6623e3530684b660800000000000000
       internalID: 7400687436526986860
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_6
-      rect:
-        serializedVersion: 2
-        x: 45
-        y: 17
-        width: 29
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6f458743e4123c550800000000000000
-      internalID: 6179819733453919478
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_7
-      rect:
-        serializedVersion: 2
-        x: 76
-        y: 15
-        width: 30
-        height: 76
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3f2747e34761ab980800000000000000
-      internalID: -8522474656325405965
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_8
-      rect:
-        serializedVersion: 2
-        x: 108
-        y: 15
-        width: 30
-        height: 76
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 31230f351417f6de0800000000000000
-      internalID: -1337726038910684653
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_9
-      rect:
-        serializedVersion: 2
-        x: 140
-        y: 14
-        width: 29
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cd092af6d2d0874f0800000000000000
-      internalID: -830899642452242212
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_10
-      rect:
-        serializedVersion: 2
-        x: 171
-        y: 18
-        width: 33
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 49f7a1b2f47aa6b10800000000000000
-      internalID: 1975575345022795668
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TEXT_6 1_11
-      rect:
-        serializedVersion: 2
-        x: 206
-        y: 19
-        width: 29
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c492b9f419e6cfb70800000000000000
-      internalID: 8934137331181103436
       vertices: []
       indices: 
       edges: []

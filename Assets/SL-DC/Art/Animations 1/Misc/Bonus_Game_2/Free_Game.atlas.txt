@@ -1,0 +1,294 @@
+Free_Game.png
+size:2042,1867
+filter:Linear,Linear
+pma:true
+Body
+bounds:161,1820,45,57
+offsets:1,1,47,59
+rotate:90
+Button
+bounds:901,1557,187,82
+offsets:1,1,189,84
+D_Smoke
+bounds:955,598,948,194
+offsets:7,14,959,214
+L_Arrow
+bounds:1914,1690,110,100
+offsets:1,1,112,102
+L_Wing
+bounds:1732,1475,152,135
+P_Body
+bounds:108,1825,40,51
+offsets:1,1,42,53
+rotate:90
+P_L_Wing
+bounds:1904,1567,136,121
+P_R_Wing
+bounds:1179,1797,106,68
+Pink Fire/Pink Fire_00000
+bounds:647,1801,178,64
+offsets:13,11,200,100
+Pink Fire/Pink Fire_00001
+bounds:827,1798,181,67
+offsets:11,11,200,100
+Pink Fire/Pink Fire_00002
+bounds:1287,1795,181,70
+offsets:10,11,200,100
+Pink Fire/Pink Fire_00003
+bounds:843,1722,178,74
+offsets:10,11,200,100
+Pink Fire/Pink Fire_00004
+bounds:1023,1721,174,74
+offsets:13,12,200,100
+Pink Fire/Pink Fire_00005
+bounds:1199,1719,174,74
+offsets:13,12,200,100
+Pink Fire/Pink Fire_00006
+bounds:2,1666,174,75
+offsets:14,12,200,100
+Pink Fire/Pink Fire_00007
+bounds:2,1586,174,78
+offsets:14,12,200,100
+Pink Fire/Pink Fire_00008
+bounds:1616,1637,173,77
+offsets:14,11,200,100
+Pink Fire/Pink Fire_00009
+bounds:900,1643,173,76
+offsets:13,12,200,100
+Pink Fire/Pink Fire_00010
+bounds:1647,1792,177,73
+offsets:12,11,200,100
+Pink Fire/Pink Fire_00011
+bounds:1826,1792,178,73
+offsets:11,12,200,100
+Pink Fire/Pink Fire_00012
+bounds:178,1660,178,75
+offsets:12,12,200,100
+Pink Fire/Pink Fire_00013
+bounds:358,1649,178,75
+offsets:12,12,200,100
+Pink Fire/Pink Fire_00014
+bounds:1470,1794,175,71
+offsets:14,12,200,100
+Pink Fire/Pink Fire_00015
+bounds:121,1743,175,73
+offsets:13,12,200,100
+Pink Fire/Pink Fire_00016
+bounds:1375,1718,175,74
+offsets:12,11,200,100
+Pink Fire/Pink Fire_00017
+bounds:538,1646,176,75
+offsets:11,11,200,100
+Pink Fire/Pink Fire_00018
+bounds:1552,1716,177,74
+offsets:11,12,200,100
+Pink Fire/Pink Fire_00019
+bounds:1075,1641,177,76
+offsets:11,12,200,100
+Pink Fire/Pink Fire_00020
+bounds:178,1581,177,77
+offsets:11,12,200,100
+Pink Fire/Pink Fire_00021
+bounds:298,1737,178,73
+offsets:11,12,200,100
+Pink Fire/Pink Fire_00022
+bounds:478,1726,179,73
+offsets:11,12,200,100
+Pink Fire/Pink Fire_00023
+bounds:1254,1640,178,76
+offsets:11,11,200,100
+Pink Fire/Pink Fire_00024
+bounds:357,1570,179,77
+offsets:11,10,200,100
+Pink Fire/Pink Fire_00025
+bounds:538,1566,180,77
+offsets:11,11,200,100
+Pink Fire/Pink Fire_00026
+bounds:1434,1638,180,76
+offsets:11,10,200,100
+Pink Fire/Pink Fire_00027
+bounds:720,1563,179,78
+offsets:11,11,200,100
+Pink Fire/Pink Fire_00028
+bounds:716,1645,182,75
+offsets:10,12,200,100
+Pink Fire/Pink Fire_00029
+bounds:659,1723,182,73
+offsets:10,13,200,100
+Pink Smoke/Pink Smoke_00000
+bounds:2,1835,104,30
+offsets:186,48,480,270
+Pink Smoke/Pink Smoke_00001
+bounds:220,1818,127,47
+offsets:175,44,480,270
+Pink Smoke/Pink Smoke_00002
+bounds:349,1812,141,53
+offsets:168,44,480,270
+Pink Smoke/Pink Smoke_00003
+bounds:492,1805,153,60
+offsets:162,44,480,270
+Pink Smoke/Pink Smoke_00004
+bounds:1010,1798,167,67
+offsets:155,44,480,270
+Pink Smoke/Pink Smoke_00005
+bounds:1731,1716,181,74
+offsets:148,44,480,270
+Pink Smoke/Pink Smoke_00006
+bounds:1090,1556,197,82
+offsets:140,44,480,270
+Pink Smoke/Pink Smoke_00007
+bounds:1289,1547,212,89
+offsets:133,44,480,270
+Pink Smoke/Pink Smoke_00008
+bounds:1503,1538,227,97
+offsets:125,43,480,270
+Pink Smoke/Pink Smoke_00009
+bounds:2,1475,243,104
+offsets:117,43,480,270
+Pink Smoke/Pink Smoke_00010
+bounds:247,1458,257,110
+offsets:110,44,480,270
+Pink Smoke/Pink Smoke_00011
+bounds:506,1444,271,117
+offsets:103,44,480,270
+Pink Smoke/Pink Smoke_00012
+bounds:1186,1422,287,123
+offsets:95,45,480,270
+Pink Smoke/Pink Smoke_00013
+bounds:1475,1343,303,130
+offsets:87,45,480,270
+Pink Smoke/Pink Smoke_00014
+bounds:2,1319,317,137
+offsets:80,44,480,270
+Pink Smoke/Pink Smoke_00015
+bounds:321,1298,333,144
+offsets:72,44,480,270
+Pink Smoke/Pink Smoke_00016
+bounds:656,1282,347,152
+offsets:65,43,480,270
+Pink Smoke/Pink Smoke_00017
+bounds:1005,1263,363,157
+offsets:57,44,480,270
+Pink Smoke/Pink Smoke_00018
+bounds:1370,1178,379,163
+offsets:49,45,480,270
+Pink Smoke/Pink Smoke_00019
+bounds:2,1126,393,170
+offsets:42,44,480,270
+Pink Smoke/Pink Smoke_00020
+bounds:397,1103,409,177
+offsets:34,43,480,270
+Pink Smoke/Pink Smoke_00021
+bounds:808,1077,425,184
+offsets:26,43,480,270
+Pink Smoke/Pink Smoke_00022
+bounds:1780,1032,441,189
+offsets:18,43,480,270
+rotate:90
+Pink Smoke/Pink Smoke_00023
+bounds:2,910,453,191
+offsets:12,43,480,270
+Pink Smoke/Pink Smoke_00024
+bounds:1393,794,467,194
+offsets:5,43,480,270
+Pink Smoke/Pink Smoke_00025
+bounds:946,202,473,197
+offsets:2,43,480,270
+Pink Smoke/Pink Smoke_00026
+bounds:1421,202,473,197
+offsets:2,44,480,270
+Pink Smoke/Pink Smoke_00027
+bounds:2,4,477,197
+offsets:0,44,480,270
+Pink Smoke/Pink Smoke_00028
+bounds:2,687,480,194
+offsets:0,44,480,270
+Pink Smoke/Pink Smoke_00029
+bounds:481,3,480,197
+offsets:0,43,480,270
+Pink Smoke/Pink Smoke_00031
+bounds:2,289,465,199
+offsets:6,44,480,270
+Pink Smoke/Pink Smoke_00032
+bounds:2,490,467,195
+offsets:5,44,480,270
+Pink Smoke/Pink Smoke_00033
+bounds:484,599,469,194
+offsets:4,44,480,270
+Pink Smoke/Pink Smoke_00034
+bounds:471,402,467,195
+offsets:5,44,480,270
+Pink Smoke/Pink Smoke_00035
+bounds:963,2,469,198
+offsets:4,44,480,270
+Pink Smoke/Pink Smoke_00038
+bounds:1434,2,477,198
+offsets:0,43,480,270
+Pink Smoke/Pink Smoke_00040
+bounds:469,203,475,196
+offsets:1,43,480,270
+Pink Smoke/Pink Smoke_00041
+bounds:940,401,465,195
+offsets:6,44,480,270
+Pink Smoke/Pink Smoke_00042
+bounds:1407,401,469,195
+offsets:4,44,480,270
+Pink Smoke/Pink Smoke_00043
+bounds:920,795,471,193
+offsets:3,45,480,270
+Pink Smoke/Pink Smoke_00044
+bounds:457,883,461,192
+offsets:8,45,480,270
+Pink Smoke/Pink Smoke_00045
+bounds:1235,990,453,186
+offsets:12,48,480,270
+R_Arrow
+bounds:1791,1612,111,102
+offsets:1,1,113,104
+R_Wing
+bounds:2,1747,117,76
+frame_008
+bounds:779,1436,405,118
+offsets:22,18,448,153
+
+Free_Game_2.png
+size:2030,1437
+filter:Linear,Linear
+pma:true
+Bg
+bounds:799,2,586,508
+offsets:1,1,588,510
+Frame
+bounds:2,48,795,688
+offsets:1,1,797,690
+L_Cloud
+bounds:1387,19,491,199
+offsets:1,1,494,201
+rotate:90
+L_Smoke
+bounds:2,738,923,697
+offsets:6,25,934,728
+Pink Smoke/Pink Smoke_00030
+bounds:1829,962,473,199
+offsets:2,43,480,270
+rotate:90
+Pink Smoke/Pink Smoke_00036
+bounds:1789,485,473,200
+offsets:2,44,480,270
+rotate:90
+Pink Smoke/Pink Smoke_00037
+bounds:1626,960,475,201
+offsets:1,43,480,270
+rotate:90
+Pink Smoke/Pink Smoke_00039
+bounds:1789,3,480,198
+offsets:0,43,480,270
+rotate:90
+R_Cloud
+bounds:1588,19,491,199
+offsets:2,1,494,201
+rotate:90
+R_Smoke
+bounds:927,512,923,697
+offsets:5,25,934,728
+rotate:90
