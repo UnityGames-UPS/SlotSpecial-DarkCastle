@@ -19,6 +19,52 @@ public class SlotView : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameManager gameManager;
 
+    [Header("Twin Reel Boxes")]
+    [Tooltip("Adjacent reel pairs in order: 0,1 through 4,5.")]
+    [SerializeField] private CanvasGroup[] twinReelBoxes = System.Array.Empty<CanvasGroup>();
+    [SerializeField, Min(0f)] private float twinReelFadeDuration = 0.3f;
+    private int pendingTwinBoxIndex = -1;
+    private bool twinReelRevealPending;
+    private CanvasGroup activeTwinReelBox;
+    private Tween twinReelFade;
+
+    [Header("Bat Collection")]
+    [Tooltip("One group per reel from left to right, with bats in top-to-bottom row order.")]
+    [SerializeField] private RectTransform batHolder;
+    [Tooltip("One group per reel from left to right, with sockets in fill order.")]
+    [SerializeField] private RectTransform batBar;
+    [SerializeField, Min(0f)] private float batFlightDuration = 0.6f;
+    private BatReel[] batReels = System.Array.Empty<BatReel>();
+    private IReadOnlyList<int> previousBatSocketCounts;
+    private ServerPayload pendingBatResult;
+
+    private sealed class BatCell
+    {
+        public readonly RectTransform transform;
+        public readonly Vector3 home;
+        public readonly Quaternion homeRotation;
+
+        public BatCell(RectTransform transform)
+        {
+            this.transform = transform;
+            home = transform.anchoredPosition3D;
+            homeRotation = transform.localRotation;
+        }
+    }
+
+    private sealed class BatReel
+    {
+        public readonly BatCell[] cells;
+        public readonly RectTransform[] sockets;
+        public Sequence flight;
+
+        public BatReel(int rows, int socketCount)
+        {
+            cells = new BatCell[rows];
+            sockets = new RectTransform[socketCount];
+        }
+    }
+
     [Header("Win Line Presentation")]
     [Tooltip("Payline objects in server lineIndex order.")]
     [SerializeField] private List<GameObject> winLineObjects = new List<GameObject>();
@@ -138,6 +184,13 @@ public class SlotView : MonoBehaviour
 
     private void Awake()
     {
+        foreach (CanvasGroup box in twinReelBoxes)
+        {
+            if (box == null) continue;
+            box.alpha = 0f;
+            box.gameObject.SetActive(false);
+        }
+
         AllocateReelState();
         BuildSymbolSpriteArray();
         BindSpinStripImages();
@@ -198,6 +251,7 @@ public class SlotView : MonoBehaviour
         }
 
         SetupSymbolButtons();
+        BindBatVisuals(config.features?.bat?.sockets ?? 0);
         return true;
     }
 
@@ -714,6 +768,280 @@ public class SlotView : MonoBehaviour
 
     #endregion
 
+    #region Twin Reel Presentation
+
+    internal void SetTwinReelsForResult(IReadOnlyList<int> reels)
+    {
+        pendingTwinBoxIndex = -1;
+        twinReelRevealPending = false;
+        if (!isActiveAndEnabled || reels == null || reels.Count != 2) return;
+
+        int left = Mathf.Min(reels[0], reels[1]);
+        int right = Mathf.Max(reels[0], reels[1]);
+        if (left < 0 || right >= ReelCount || right != left + 1 ||
+            left >= twinReelBoxes.Length || twinReelBoxes[left] == null)
+            return;
+
+        pendingTwinBoxIndex = left;
+        twinReelRevealPending = true;
+        if (activeTwinReelBox == null)
+            ShowPendingTwinReelBox();
+    }
+
+    private void FadeOutTwinReelBox()
+    {
+        pendingTwinBoxIndex = -1;
+        twinReelRevealPending = false;
+        CanvasGroup box = activeTwinReelBox;
+        if (box == null) return;
+
+        twinReelFade?.Kill();
+        twinReelFade = box.DOFade(0f, twinReelFadeDuration).SetEase(Ease.Linear)
+            .OnComplete(() =>
+            {
+                box.gameObject.SetActive(false);
+                activeTwinReelBox = null;
+                twinReelFade = null;
+                ShowPendingTwinReelBox();
+            });
+    }
+
+    private void ShowPendingTwinReelBox()
+    {
+        if (pendingTwinBoxIndex < 0 || !isActiveAndEnabled) return;
+
+        CanvasGroup box = twinReelBoxes[pendingTwinBoxIndex];
+        pendingTwinBoxIndex = -1;
+        if (box == null)
+        {
+            twinReelRevealPending = false;
+            return;
+        }
+
+        activeTwinReelBox = box;
+        box.alpha = 0f;
+        box.gameObject.SetActive(true);
+        twinReelFade = box.DOFade(1f, twinReelFadeDuration).SetEase(Ease.Linear)
+            .OnComplete(() =>
+            {
+                twinReelFade = null;
+                twinReelRevealPending = false;
+            });
+    }
+
+    internal void ClearTwinReelBox()
+    {
+        pendingTwinBoxIndex = -1;
+        twinReelRevealPending = false;
+        twinReelFade?.Kill();
+        twinReelFade = null;
+        if (activeTwinReelBox != null)
+        {
+            activeTwinReelBox.alpha = 0f;
+            activeTwinReelBox.gameObject.SetActive(false);
+        }
+        activeTwinReelBox = null;
+    }
+
+    #endregion
+
+    #region Bat Collection
+
+    private void BindBatVisuals(int socketCount)
+    {
+        ClearBatPresentation();
+        batReels = System.Array.Empty<BatReel>();
+        if (socketCount <= 0 || (batHolder == null && batBar == null)) return;
+
+        if (batHolder == null || batBar == null || batHolder.childCount != ReelCount ||
+            batBar.childCount != ReelCount)
+        {
+            Debug.LogWarning("[SlotView] BatHolder and BatBar need one group per reel.", this);
+            return;
+        }
+
+        var reels = new BatReel[ReelCount];
+        for (int column = 0; column < reels.Length; column++)
+        {
+            Transform cells = batHolder.GetChild(column);
+            Transform sockets = batBar.GetChild(column);
+            if (cells.childCount != VisibleRowCount || sockets.childCount != socketCount)
+            {
+                Debug.LogWarning($"[SlotView] Bat visuals on reel {column} need one cell per row and {socketCount} sockets.", this);
+                return;
+            }
+
+            var reel = new BatReel(VisibleRowCount, socketCount);
+            for (int row = 0; row < reel.cells.Length; row++)
+            {
+                if (!(cells.GetChild(row) is RectTransform cell)) return;
+                reel.cells[row] = new BatCell(cell);
+            }
+            for (int index = 0; index < reel.sockets.Length; index++)
+            {
+                if (!(sockets.GetChild(index) is RectTransform socket)) return;
+                reel.sockets[index] = socket;
+            }
+            reels[column] = reel;
+        }
+
+        batReels = reels;
+    }
+
+    internal void SyncBatSockets(IReadOnlyList<int> counts)
+    {
+        for (int column = 0; column < batReels.Length; column++)
+            SetBatSocketCount(batReels[column], GetBatSocketCount(counts, column, 0));
+    }
+
+    private static int GetBatSocketCount(IReadOnlyList<int> counts, int column, int fallback)
+    {
+        return counts != null && column < counts.Count ? counts[column] : fallback;
+    }
+
+    private static void SetBatSocketCount(BatReel reel, int count)
+    {
+        for (int index = 0; index < reel.sockets.Length; index++)
+        {
+            RectTransform socket = reel.sockets[index];
+            if (socket != null) socket.gameObject.SetActive(index < count);
+        }
+    }
+
+    internal void SetBatsForResult(ServerPayload payload)
+    {
+        if (isActiveAndEnabled) pendingBatResult = payload;
+    }
+
+    private void ShowLandingBats(int column)
+    {
+        List<List<bool>> bats = pendingBatResult?.bats;
+        if (column >= batReels.Length || bats == null) return;
+
+        BatCell[] cells = batReels[column].cells;
+        for (int row = 0; row < cells.Length && row < bats.Count; row++)
+        {
+            List<bool> markers = bats[row];
+            if (markers != null && column < markers.Count && markers[column])
+                cells[row].transform.gameObject.SetActive(true);
+        }
+    }
+
+    private void UpdateLandingBats(int column, RectTransform reel)
+    {
+        if (column >= batReels.Length || pendingBatResult?.bats == null) return;
+
+        float offset = reel.anchoredPosition.y - reelRestingY[column];
+        Vector3 worldOffset = reel.parent.TransformVector(0f, offset, 0f);
+        foreach (BatCell cell in batReels[column].cells)
+        {
+            RectTransform bat = cell.transform;
+            if (bat.gameObject.activeSelf)
+                bat.anchoredPosition3D = cell.home + bat.parent.InverseTransformVector(worldOffset);
+        }
+    }
+
+    private void PlayBatFlights(int column)
+    {
+        if (column >= batReels.Length || pendingBatResult == null) return;
+
+        BatReel reel = batReels[column];
+        int nextSocket = Mathf.Clamp(GetBatSocketCount(previousBatSocketCounts, column, 0), 0, reel.sockets.Length);
+        int resultCount = GetBatSocketCount(pendingBatResult.batSockets, column, nextSocket);
+        Sequence flight = null;
+
+        foreach (BatCell cell in reel.cells)
+        {
+            if (!cell.transform.gameObject.activeSelf) continue;
+            if (nextSocket >= reel.sockets.Length)
+            {
+                ResetBatCell(cell);
+                continue;
+            }
+
+            if (flight == null) flight = DOTween.Sequence();
+            AppendBatFlight(flight, cell, reel.sockets[nextSocket]);
+            nextSocket++;
+        }
+
+        if (flight == null)
+        {
+            SetBatSocketCount(reel, resultCount);
+            return;
+        }
+
+        // Keep a newly filled socket visible through this result if the server already cleared the count.
+        // The next spin restores the authoritative pre-spin count.
+        int displayCount = Mathf.Max(resultCount, nextSocket);
+        reel.flight = flight.OnComplete(() =>
+        {
+            SetBatSocketCount(reel, displayCount);
+            reel.flight = null;
+        });
+    }
+
+    private void AppendBatFlight(Sequence flight, BatCell cell, RectTransform socket)
+    {
+        RectTransform bat = cell.transform;
+        Vector3 startAngles = bat.localEulerAngles;
+
+        Vector3 start = bat.localPosition;
+        Vector3 end = bat.parent.InverseTransformPoint(socket.position);
+        Vector3 delta = end - start;
+        Vector3 center = (start + end) * 0.5f - new Vector3(delta.y, -delta.x, 0f) * 0.5f;
+
+        flight.Append(DOVirtual.Float(0f, 1f, batFlightDuration, progress =>
+        {
+            Vector3 point = center + Quaternion.AngleAxis(90f * progress, Vector3.forward) * (start - center);
+            point.z = Mathf.Lerp(start.z, end.z, progress);
+            bat.localPosition = point;
+            bat.localEulerAngles = new Vector3(
+                startAngles.x, startAngles.y, Mathf.LerpAngle(startAngles.z, 0f, progress));
+        }).SetEase(Ease.InOutSine));
+        flight.AppendCallback(() =>
+        {
+            ResetBatCell(cell);
+            socket.gameObject.SetActive(true);
+        });
+    }
+
+    private static void ResetBatCell(BatCell cell)
+    {
+        RectTransform bat = cell.transform;
+        if (bat == null) return;
+        bat.gameObject.SetActive(false);
+        bat.anchoredPosition3D = cell.home;
+        bat.localRotation = cell.homeRotation;
+    }
+
+    private void ResetBatFlights()
+    {
+        pendingBatResult = null;
+        foreach (BatReel reel in batReels)
+        {
+            reel.flight?.Kill();
+            reel.flight = null;
+            foreach (BatCell cell in reel.cells)
+                ResetBatCell(cell);
+        }
+    }
+
+    internal void ClearBatPresentation()
+    {
+        ResetBatFlights();
+        previousBatSocketCounts = null;
+        SyncBatSockets(null);
+    }
+
+    private void FinishBatsWithoutFlight()
+    {
+        if (pendingBatResult?.batSockets != null)
+            SyncBatSockets(pendingBatResult.batSockets);
+        ResetBatFlights();
+    }
+
+    #endregion
+
     #region Spin Animation
 
     internal void StartSpin()
@@ -722,6 +1050,9 @@ public class SlotView : MonoBehaviour
         if (symbolInfoCard != null) symbolInfoCard.HideCard();
 
         KillAllTweens();
+        FadeOutTwinReelBox();
+        previousBatSocketCounts = gameManager?.CurrentServerState?.batSockets;
+        SyncBatSockets(previousBatSocketCounts);
         pendingResultMatrix = null;
         isSpinning = true;
         manualStopRequested = false;
@@ -952,6 +1283,7 @@ public class SlotView : MonoBehaviour
                 HideAnimationColumn(col);
                 SetReelY(col, reelRestingY[col]);
             }
+            FinishBatsWithoutFlight();
             onComplete?.Invoke();
             return;
         }
@@ -971,6 +1303,7 @@ public class SlotView : MonoBehaviour
                 HideAnimationColumn(col);
                 SetReelY(col, reelRestingY[col]);
             }
+            FinishBatsWithoutFlight();
             onComplete?.Invoke();
             return;
         }
@@ -1005,11 +1338,22 @@ public class SlotView : MonoBehaviour
         }
 
         // Landings can overlap because launch spacing can be less than 0.25 seconds.
-        // Finish the result after the last reel settles and its popup finishes.
+        // Finish the result after the last reel settles and its presentation finishes.
         yield return new WaitUntil(() => System.Array.TrueForAll(reelHasStopped, stopped => stopped));
         AudioManager.Instance?.StopSpinningReel();
         yield return new WaitUntil(() => System.Array.TrueForAll(
             landingPopups, popup => popup == null || !popup.IsActive()));
+
+        for (int column = 0; column < batReels.Length; column++)
+            PlayBatFlights(column);
+
+        if (System.Array.Exists(batReels, reel => reel.flight?.IsActive() == true))
+        {
+            yield return new WaitUntil(() => System.Array.TrueForAll(
+                batReels, reel => reel.flight?.IsActive() != true));
+        }
+
+        pendingBatResult = null;
         isSpinning = false;
         stopSpinCoroutine = null;
         onComplete?.Invoke();
@@ -1031,7 +1375,7 @@ public class SlotView : MonoBehaviour
             bool boundaryReady = SkipStopWaits() ||
                 (speed == SpinSpeed.Turbo && columnIndex > 0) ||
                 reelCycleCount[columnIndex] > cycleWhenRequested;
-            if (minimumMet && boundaryReady) break;
+            if (minimumMet && boundaryReady && !twinReelRevealPending) break;
 
             yield return null;
         }
@@ -1044,12 +1388,16 @@ public class SlotView : MonoBehaviour
         HideAnimationColumn(columnIndex);
 
         RectTransform reel = (RectTransform)reelTransforms[columnIndex];
+        ShowLandingBats(columnIndex);
+        UpdateLandingBats(columnIndex, reel);
         spinTweens[columnIndex] = reel
             .DOAnchorPosY(reelRestingY[columnIndex], LandingDuration / GetStopTimeScale())
             .SetEase(Ease.OutBack)
             .SetSpeedBased(false)
+            .OnUpdate(() => UpdateLandingBats(columnIndex, reel))
             .OnComplete(() =>
             {
+                UpdateLandingBats(columnIndex, reel);
                 landingPopups[columnIndex] = PlayLandingPopups(columnIndex);
                 reelHasStopped[columnIndex] = true;
                 AudioManager.Instance?.PlayReelStop();
@@ -1596,6 +1944,7 @@ public class SlotView : MonoBehaviour
 
     private void KillAllTweens()
     {
+        ResetBatFlights();
         if (stopSpinCoroutine != null)
         {
             StopCoroutine(stopSpinCoroutine);
@@ -1620,6 +1969,12 @@ public class SlotView : MonoBehaviour
     }
 
     #region Cleanup
+
+    private void OnDisable()
+    {
+        ClearTwinReelBox();
+        ClearBatPresentation();
+    }
 
     private void OnDestroy()
     {

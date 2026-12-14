@@ -72,6 +72,7 @@ public class GameManager : MonoBehaviour
         playerData = player;
         InitialServerData = initData;
         CurrentServerState = initData.state;
+        slotView?.SyncBatSockets(CurrentServerState?.batSockets);
         currentBetIndex = playerData.currentBetIndex;
         UpdateBetAmount();
 
@@ -235,6 +236,8 @@ public class GameManager : MonoBehaviour
 
         if (slotView != null && lastResult.resultMatrix != null)
         {
+            slotView.SetTwinReelsForResult(lastResult.serverPayload?.twinReels);
+            slotView.SetBatsForResult(lastResult.serverPayload);
             if (stopRequested)
             {
                 slotView.StopSpinTogether(lastResult.resultMatrix, OnReelsStoppedComplete);
@@ -685,6 +688,8 @@ public class GameManager : MonoBehaviour
 
     internal void OnDisconnected()
     {
+        slotView?.ClearTwinReelBox();
+        slotView?.ClearBatPresentation();
         if (spinCoroutine != null)
         {
             StopCoroutine(spinCoroutine);
