@@ -5,6 +5,7 @@ using UnityEngine;
 using Best.SocketIO;
 using Best.SocketIO.Events;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine.UI;
 
 public class SocketIOManager : MonoBehaviour
@@ -358,7 +359,14 @@ public class SocketIOManager : MonoBehaviour
 
     try
     {
-      var serverResponse = JsonConvert.DeserializeObject<ServerSpinResponse>(jsonData);
+      var message = JObject.Parse(jsonData);
+      if (string.Equals(message.Value<string>("id"), "bonusResult", StringComparison.OrdinalIgnoreCase))
+      {
+        HandleBonusResult(message);
+        return;
+      }
+
+      var serverResponse = message.ToObject<ServerSpinResponse>();
 
       if (serverResponse == null || !string.Equals(serverResponse.id, "ResultData", StringComparison.OrdinalIgnoreCase))
       {
@@ -372,7 +380,7 @@ public class SocketIOManager : MonoBehaviour
         return;
       }
 
-      double currentBalance = gameManager.playerData.balance;
+      double currentBalance = gameManager.SpinResultBalance;
       GameConfig gameConfig = gameManager.gameConfig;
 
       SpinResult result = InitDataConverter.ConvertServerResponseToSpinResult(
@@ -380,6 +388,13 @@ public class SocketIOManager : MonoBehaviour
           currentBalance,
           gameConfig
       );
+
+      if (serverResponse.player?.balance == null &&
+          serverResponse.payload.outBalance == null &&
+          gameManager.BalanceSyncBeforeSpinResult is double synchronizedBalance)
+      {
+        result.playerData.balance = synchronizedBalance;
+      }
 
       result.playerData.currentBetIndex = gameManager.currentBetIndex;
 
@@ -389,6 +404,25 @@ public class SocketIOManager : MonoBehaviour
     {
       Debug.LogError($"[SocketIO] Result parse failed: {e.Message}");
     }
+  }
+
+  private void HandleBonusResult(JObject message)
+  {
+    try
+    {
+      if (message.Value<bool?>("success") == true)
+      {
+        var response = message.ToObject<ServerBonusResponse>();
+        gameManager.OnBonusResultReceived(response.payload, response.player?.balance);
+        return;
+      }
+    }
+    catch (JsonException e)
+    {
+      Debug.LogWarning($"[SocketIO] Bonus result parse failed: {e.Message}");
+    }
+
+    gameManager.OnUnconfirmedBonusPick();
   }
 
   private void OnAnotherDevice(string data)
@@ -411,12 +445,7 @@ public class SocketIOManager : MonoBehaviour
 
       if (gameManager != null && gameManager.playerData != null)
       {
-        gameManager.playerData.balance = syncData.balance;
-
-        if (uiManager != null)
-        {
-          uiManager.UpdateBalanceDisplay();
-        }
+        gameManager.ApplyBalanceSync(syncData.balance);
       }
     }
     catch (Exception e)
@@ -623,6 +652,24 @@ public class SocketIOManager : MonoBehaviour
     gameSocket.Emit("request", json);
   }
 
+  internal bool TrySendBonusPick(int index)
+  {
+    if (!isConnected || !isInitialized || isExiting || gameSocket == null)
+      return false;
+
+    try
+    {
+      string json = JsonConvert.SerializeObject(new { type = "BONUS", payload = new { index } });
+      gameSocket.Emit("request", json);
+      return true;
+    }
+    catch (Exception e)
+    {
+      Debug.LogWarning($"[SocketIO] Bonus pick could not be confirmed: {e.Message}");
+      return false;
+    }
+  }
+
 
   #endregion
 
@@ -709,5 +756,6 @@ public class BalanceSyncData
 {
   public string userId;
   public string gameId;
+  [JsonProperty(Required = Required.Always)]
   public double balance;
 }

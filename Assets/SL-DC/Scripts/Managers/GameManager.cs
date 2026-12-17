@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -9,6 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] internal UIManager uiManager;
     [SerializeField] private PopupManager popupManager;
     [SerializeField] private SlotView slotView;
+    [SerializeField] private VampireSecretBonusController bonusController;
 
     internal GameConfig gameConfig;
     internal PlayerData playerData;
@@ -36,16 +39,28 @@ public class GameManager : MonoBehaviour
     internal bool waitingForFreeSpinStart;
     internal double CurrentFreeSpinWin => totalFreeSpinWin;
     internal ServerFreeGamesState CurrentFreeGamesState { get; private set; }
+    internal double SpinResultBalance => pendingFreeGamesBalance ?? playerData.balance;
+    internal double? BalanceSyncBeforeSpinResult { get; private set; }
+    private double? pendingFreeGamesBalance;
     private bool isFreeSpinPresentationPending;
+    private ServerBonusState pendingBonus;
+    private double? pendingBonusBalance;
+    internal bool AreBonusControlsLocked { get; private set; }
     internal bool AreFreeSpinControlsLocked =>
         isInFreeSpins ||
         waitingForFreeSpinStart ||
         isFreeSpinPresentationPending ||
         lastResult?.freeSpinData?.isTriggered == true ||
-        (lastResult?.freeGames?.active == true && lastResult.serverSpinsRemaining > 0);
+        (lastResult?.isFreeSpinActive == true && lastResult.serverSpinsRemaining > 0);
 
     private int totalFreeSpinsAwarded;
     private double totalFreeSpinWin;
+
+    private List<int> wildSpinsRemaining;
+    private bool allowWildContinuation;
+    private Coroutine wildContinuation;
+    internal bool AreWildSpinControlsLocked =>
+        allowWildContinuation && wildSpinsRemaining?.Exists(count => count > 0) == true;
 
     internal bool isInitialized;
     internal bool initializationFailed;
@@ -69,9 +84,26 @@ public class GameManager : MonoBehaviour
         gameConfig = config;
         if (slotView != null && !slotView.Configure(config))
             throw new System.InvalidOperationException("The slot scene does not match the server game configuration.");
+        BalanceSyncBeforeSpinResult = null;
+        pendingBonusBalance = null;
+        if (pendingFreeGamesBalance.HasValue)
+        {
+            pendingFreeGamesBalance = player.balance;
+            player.balance = playerData.balance;
+        }
         playerData = player;
         InitialServerData = initData;
         CurrentServerState = initData.state;
+        CancelWildContinuation();
+        wildSpinsRemaining = CurrentServerState?.wildReelSpins;
+        slotView?.ShowPendingWildSpins(wildSpinsRemaining);
+        if (AreBonusControlsLocked)
+        {
+            bonusController?.CancelPresentation();
+            pendingBonus = null;
+            lastResult = null;
+        }
+        AreBonusControlsLocked = HasActiveBonus(CurrentServerState?.bonus);
         slotView?.SyncBatSockets(CurrentServerState?.batSockets);
         currentBetIndex = playerData.currentBetIndex;
         UpdateBetAmount();
@@ -80,6 +112,11 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Idle;
 
         uiManager.OnGameInitialized();
+        if (AreBonusControlsLocked)
+        {
+            uiManager.LockForBonusPresentation();
+            popupManager?.ShowDisconnectionPopup("The server reports an unfinished bonus. Please restart the game.");
+        }
 
         isInitialized = true;
     }
@@ -90,7 +127,8 @@ public class GameManager : MonoBehaviour
 
     internal void IncreaseBet()
     {
-        if (currentState != GameState.Idle || isAutoPlaying || AreFreeSpinControlsLocked) return;
+        if (currentState != GameState.Idle || isAutoPlaying || AreFreeSpinControlsLocked ||
+            AreBonusControlsLocked || AreWildSpinControlsLocked) return;
         if (gameConfig == null || gameConfig.availableBets == null || gameConfig.availableBets.Count == 0) return;
 
         int maxIndex = gameConfig.availableBets.Count - 1;
@@ -114,7 +152,8 @@ public class GameManager : MonoBehaviour
 
     internal void DecreaseBet()
     {
-        if (currentState != GameState.Idle || isAutoPlaying || AreFreeSpinControlsLocked) return;
+        if (currentState != GameState.Idle || isAutoPlaying || AreFreeSpinControlsLocked ||
+            AreBonusControlsLocked || AreWildSpinControlsLocked) return;
         if (gameConfig == null || gameConfig.availableBets == null || gameConfig.availableBets.Count == 0) return;
 
         int maxIndex = gameConfig.availableBets.Count - 1;
@@ -138,7 +177,7 @@ public class GameManager : MonoBehaviour
 
     internal void SetBetIndex(int index)
     {
-        if (AreFreeSpinControlsLocked) return;
+        if (AreFreeSpinControlsLocked || AreBonusControlsLocked || AreWildSpinControlsLocked) return;
 
         currentBetIndex = index;
         UpdateBetAmount();
@@ -155,10 +194,11 @@ public class GameManager : MonoBehaviour
 
     #region Spin Control
     
-    internal void RequestSpin()
+    internal void RequestSpin(bool isWildContinuation = false)
     {
-        if (waitingForFreeSpinStart) return;
+        if (waitingForFreeSpinStart || AreBonusControlsLocked) return;
         if (AreFreeSpinControlsLocked && !isInFreeSpins) return;
+        if (AreWildSpinControlsLocked && !isInFreeSpins && !isWildContinuation) return;
 
         if (currentState != GameState.Idle) return;
         if (!socketManager.isConnected) return;
@@ -173,11 +213,13 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        StartSpin();
+        StartSpin(totalPay);
     }
 
     internal void RequestStop()
     {
+        if (AreWildSpinControlsLocked) return;
+
         if (currentState == GameState.Spinning || currentState == GameState.Stopping)
         {
             if (isAutoPlaying)
@@ -193,7 +235,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void StartSpin()
+    private void StartSpin(double spinTotalPay)
     {
         if (lastResult != null)
         {
@@ -201,13 +243,16 @@ public class GameManager : MonoBehaviour
         }
 
         lastResult = null;
+        BalanceSyncBeforeSpinResult = null;
         currentState = GameState.Spinning;
         stopRequested = false;
 
         // Deduct total pay from balance on spin start (except in free spins)
         if (!isInFreeSpins)
         {
-            playerData.balance -= GetTotalPay();
+            // Capture how the paid round started, even if autoplay is stopped during it.
+            allowWildContinuation = !isAutoPlaying;
+            playerData.balance -= spinTotalPay;
             if (playerData.balance < 0) playerData.balance = 0;
         }
 
@@ -215,17 +260,17 @@ public class GameManager : MonoBehaviour
 
         if (slotView != null)
         {
-            slotView.StartSpin();
+            slotView.StartSpin(wildSpinsRemaining);
         }
 
         socketManager.SendSpinRequest(currentBetIndex, isInFreeSpins);
 
         if (spinCoroutine != null)
             StopCoroutine(spinCoroutine);
-        spinCoroutine = StartCoroutine(SpinRoutine());
+        spinCoroutine = StartCoroutine(SpinRoutine(spinTotalPay));
     }
 
-    private IEnumerator SpinRoutine()
+    private IEnumerator SpinRoutine(double spinTotalPay)
     {
         while (lastResult == null)
         {
@@ -236,30 +281,37 @@ public class GameManager : MonoBehaviour
 
         if (slotView != null && lastResult.resultMatrix != null)
         {
+            bool reelsStopped = false;
+            System.Action onReelsStopped = () => reelsStopped = true;
             slotView.SetTwinReelsForResult(lastResult.serverPayload?.twinReels);
-            slotView.SetBatsForResult(lastResult.serverPayload);
+            slotView.SetSpinResult(lastResult);
             if (stopRequested)
             {
-                slotView.StopSpinTogether(lastResult.resultMatrix, OnReelsStoppedComplete);
+                slotView.StopSpinTogether(lastResult.resultMatrix, onReelsStopped);
             }
             else if (currentSpinSpeed == SpinSpeed.QuickSpin)
             {
-                slotView.QuickStop(lastResult.resultMatrix, OnReelsStoppedComplete);
+                slotView.QuickStop(lastResult.resultMatrix, onReelsStopped);
             }
             else
             {
-                slotView.StopSpin(lastResult.resultMatrix, OnReelsStoppedComplete);
+                slotView.StopSpin(lastResult.resultMatrix, onReelsStopped);
             }
+
+            if (!reelsStopped)
+                yield return new WaitUntil(() => reelsStopped);
+            yield return slotView.WaitForWildReveal();
+            yield return slotView.PlayWildReelExpiry();
         }
-        else
-        {
-            OnReelsStoppedComplete();
-        }
+
+        yield return OnReelsStoppedComplete(spinTotalPay);
     }
 
-    private void OnReelsStoppedComplete()
+    private bool HasFreeGamesTrigger => lastResult?.freeSpinData?.isTriggered == true;
+
+    private IEnumerator OnReelsStoppedComplete(double spinTotalPay)
     {
-        if (lastResult != null)
+        if (lastResult != null && !pendingFreeGamesBalance.HasValue)
         {
             playerData = new PlayerData
             {
@@ -268,18 +320,30 @@ public class GameManager : MonoBehaviour
             };
         }
 
-        if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
+        uiManager.OnSpinStopping(lastResult);
+
+        double spinWinAmount = lastResult?.winAmount ?? 0d;
+        double bigWinThreshold = spinTotalPay * 5d;
+
+        // Allow for floating-point rounding at exactly five times the wager.
+        if (!AreBonusControlsLocked &&
+            spinWinAmount > 0d && !double.IsInfinity(spinWinAmount) &&
+            spinWinAmount >= bigWinThreshold - bigWinThreshold * 1e-15d)
         {
-            bool isFreeSpinTrigger = lastResult.freeSpinData != null && lastResult.freeSpinData.isTriggered;
-
             currentState = GameState.ShowingWin;
-            uiManager.OnSpinStopping(lastResult);
-            uiManager.OnSpinCompleted(lastResult);
+            uiManager.SetSpinStopButtonStates(isSpinningState: false, isInteractable: true);
+            yield return uiManager.PlayBigWin(spinWinAmount);
+        }
 
-            if (!isFreeSpinTrigger)
-            {
-                AudioManager.Instance?.PlayNormalWin();
-            }
+        spinCoroutine = null;
+
+        if (!HasFreeGamesTrigger && !AreBonusControlsLocked &&
+            lastResult != null && lastResult.winAmount > 0 &&
+            lastResult.winLines != null && lastResult.winLines.Count > 0)
+        {
+            currentState = GameState.ShowingWin;
+            uiManager.OnSpinCompleted(lastResult);
+            AudioManager.Instance?.PlayNormalWin();
 
             if (slotView != null)
             {
@@ -292,7 +356,6 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            uiManager.OnSpinStopping(lastResult);
             currentState = GameState.Idle;
             OnWinAnimationComplete();
         }
@@ -309,13 +372,35 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator ProcessSpecialFeaturesAfterWin()
     {
+        SpinResult completedResult = lastResult;
         // Wait for an active feature presentation before continuing.
         while (uiManager.IsSpecialWinActive)
         {
             yield return null;
         }
 
-        if (lastResult != null && lastResult.freeSpinData != null && lastResult.freeSpinData.isTriggered)
+        if (completedResult == null || lastResult != completedResult || !socketManager.isConnected)
+            yield break;
+
+        if (AreBonusControlsLocked)
+        {
+            var triggeringResult = lastResult;
+            if (slotView != null)
+            {
+                yield return slotView.PlayBonusTrigger(triggeringResult?.serverPayload?.bonus?.positions,
+                    () => socketManager.isConnected && lastResult == triggeringResult);
+            }
+
+            if (!socketManager.isConnected || lastResult != triggeringResult)
+                yield break;
+
+            if (bonusController == null || !bonusController.Open(pendingBonus, triggeringResult?.winAmount ?? 0d, CompleteBonus))
+                popupManager?.ShowDisconnectionPopup("The bonus could not open. Please restart the game.");
+
+            yield break;
+        }
+
+        if (HasFreeGamesTrigger)
         {
             yield return StartCoroutine(DelayScatterTriggerResult());
             yield break;
@@ -338,17 +423,17 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator DelayScatterTriggerResult()
     {
-        if (slotView != null)
-        {
-            slotView.AnimateAllScatters(2);
-        }
+        SpinResult triggeringResult = lastResult;
+        slotView?.AnimateAllScatters(2);
 
         yield return new WaitForSeconds(2f);
-        ProcessSpinResult();
+        if (lastResult == triggeringResult)
+            ProcessSpinResult();
     }
 
     private IEnumerator DelayBeforeNextRound()
     {
+        SpinResult completedResult = lastResult;
         float delayTime = currentSpinSpeed == SpinSpeed.QuickSpin ? 0.3f : 0.5f;
         yield return new WaitForSeconds(delayTime);
 
@@ -358,14 +443,43 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
 
-        ProcessSpinResult();
+        if (lastResult == completedResult)
+            ProcessSpinResult();
     }
 
     internal void OnSpinResultReceived(SpinResult result)
     {
+        BalanceSyncBeforeSpinResult = null;
         lastResult = result;
+        wildSpinsRemaining = result?.wildReelSpins;
         if (result?.serverState != null) CurrentServerState = result.serverState;
         CurrentFreeGamesState = result?.freeGames;
+
+        var bonusSnapshot = result?.serverPayload?.bonusState;
+        if (result?.serverPayload?.bonusActive == true || HasActiveBonus(bonusSnapshot))
+        {
+            pendingBonusBalance = null;
+            AreBonusControlsLocked = true;
+            uiManager?.LockForBonusPresentation();
+            try
+            {
+                pendingBonus = bonusSnapshot?.Type == JTokenType.Object
+                    ? bonusSnapshot.ToObject<ServerBonusState>()
+                    : null;
+            }
+            catch (JsonException e)
+            {
+                Debug.LogWarning($"[Bonus] Invalid starting state: {e.Message}");
+            }
+        }
+
+        if (result?.playerData != null &&
+            (pendingFreeGamesBalance.HasValue || isInFreeSpins ||
+             result.freeSpinData?.isTriggered == true ||
+             (result.isFreeSpinActive && result.serverSpinsRemaining > 0)))
+        {
+            pendingFreeGamesBalance = result.playerData.balance;
+        }
 
         if (result?.freeSpinData != null && result.freeSpinData.isTriggered)
         {
@@ -376,6 +490,59 @@ public class GameManager : MonoBehaviour
         {
             ApplyFreeGamesState(result);
         }
+    }
+
+    private static bool HasActiveBonus(JToken snapshot)
+    {
+        return snapshot is JObject state && state["active"]?.Type == JTokenType.Boolean &&
+            state.Value<bool>("active");
+    }
+
+    internal void OnBonusResultReceived(ServerBonusPickResult pick, double? balance)
+    {
+        if (!AreBonusControlsLocked || bonusController == null || !bonusController.TryApplyPick(pick))
+            return;
+
+        if (balance is double confirmedBalance && IsValidBonusBalance(confirmedBalance))
+            pendingBonusBalance = confirmedBalance;
+        else if (pick.isOver)
+            pendingBonusBalance = null;
+    }
+
+    private static bool IsValidBonusBalance(double balance)
+    {
+        return !double.IsNaN(balance) && !double.IsInfinity(balance) && balance >= 0;
+    }
+
+    internal void OnUnconfirmedBonusPick()
+    {
+        if (AreBonusControlsLocked)
+            bonusController?.HandleUnconfirmedPick();
+    }
+
+    private void CompleteBonus()
+    {
+        if (!AreBonusControlsLocked)
+            return;
+
+        if (pendingBonusBalance is not double confirmedBalance)
+        {
+            popupManager?.ShowDisconnectionPopup("The bonus balance could not be confirmed. Please restart the game.");
+            return;
+        }
+
+        pendingBonusBalance = null;
+        pendingBonus = null;
+        AreBonusControlsLocked = false;
+        ApplyBalanceSync(confirmedBalance);
+
+        if (lastResult?.playerData != null)
+            lastResult.playerData.balance = SpinResultBalance;
+
+        if (CurrentServerState != null)
+            CurrentServerState.bonus = null;
+
+        StartCoroutine(ProcessSpecialFeaturesAfterWin());
     }
 
     private void ApplyFreeGamesState(SpinResult result)
@@ -423,7 +590,10 @@ public class GameManager : MonoBehaviour
 
     private void ProcessSpinResult()
     {
-        playerData = lastResult.playerData;
+        if (lastResult == null) return;
+
+        if (!pendingFreeGamesBalance.HasValue && lastResult.playerData != null)
+            playerData = lastResult.playerData;
 
         uiManager.OnSpinCompleted(lastResult);
 
@@ -513,6 +683,7 @@ public class GameManager : MonoBehaviour
         else
         {
             currentState = GameState.Idle;
+            QueueWildContinuation();
         }
     }
 
@@ -534,7 +705,8 @@ public class GameManager : MonoBehaviour
 
     internal void StartAutoPlay(int rounds)
     {
-        if (currentState != GameState.Idle || AreFreeSpinControlsLocked) return;
+        if (currentState != GameState.Idle || AreFreeSpinControlsLocked || AreBonusControlsLocked ||
+            AreWildSpinControlsLocked) return;
 
         // Check balance BEFORE locking any UI — if insufficient, show popup and bail.
         double totalPay = GetTotalPay();
@@ -569,7 +741,7 @@ public class GameManager : MonoBehaviour
 
     internal void ResumeAutoPlay()
     {
-        if (AreFreeSpinControlsLocked || !ShouldResumeAutoPlay()) return;
+        if (AreFreeSpinControlsLocked || AreBonusControlsLocked || !ShouldResumeAutoPlay()) return;
 
         int remaining = savedAutoPlayRemainingRounds;
         int total = savedAutoPlayTotalRounds;
@@ -600,7 +772,8 @@ public class GameManager : MonoBehaviour
     {
         isFreeSpinPresentationPending = true;
         ServerFreeGamesState state = CurrentFreeGamesState;
-        bool resumeExisting = state?.active == true && !state.isCompleted;
+        bool resumeExisting = lastResult?.freeSpinData?.isTriggered != true
+            && state?.active == true && !state.isCompleted;
 
         isInFreeSpins = true;
         freeSpinsRemaining = Mathf.Max(0, state?.spinsRemaining ?? spins);
@@ -630,6 +803,8 @@ public class GameManager : MonoBehaviour
 
     internal void StartFirstFreeSpin()
     {
+        if (!isInFreeSpins || !waitingForFreeSpinStart) return;
+
         waitingForFreeSpinStart = false;
 
         StartCoroutine(DelayBeforeFirstFreeSpin());
@@ -653,15 +828,56 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator DelayBeforeNextFreeSpin()
     {
+        yield return WaitForNextFeatureSpin();
+        RequestSpin();
+    }
+
+    internal void QueueWildContinuation()
+    {
+        if (AreWildSpinControlsLocked && !isAutoPlaying && !AreFreeSpinControlsLocked &&
+            !AreBonusControlsLocked && currentState == GameState.Idle && wildContinuation == null)
+        {
+            wildContinuation = StartCoroutine(DelayBeforeNextWildSpin());
+        }
+    }
+
+    private IEnumerator DelayBeforeNextWildSpin()
+    {
+        yield return WaitForNextFeatureSpin();
+        wildContinuation = null;
+
+        if (!socketManager.isConnected || currentState != GameState.Idle ||
+            !AreWildSpinControlsLocked || AreFreeSpinControlsLocked || AreBonusControlsLocked)
+            yield break;
+
+        if (!CanAffordBet())
+        {
+            allowWildContinuation = false;
+            uiManager.EnableControlsAfterWinAnimation();
+            popupManager?.ShowInsufficientFundsError();
+            yield break;
+        }
+
+        RequestSpin(isWildContinuation: true);
+    }
+
+    private void CancelWildContinuation()
+    {
+        allowWildContinuation = false;
+        if (wildContinuation == null) return;
+
+        StopCoroutine(wildContinuation);
+        wildContinuation = null;
+    }
+
+    private IEnumerator WaitForNextFeatureSpin()
+    {
         yield return new WaitForSeconds(0.3f);
 
-        // Preserve the free-game presentation lock between rounds.
         while (uiManager.IsSpecialWinActive)
         {
             yield return null;
         }
-
-        RequestSpin();
     }
 
     private void EndFreeSpins(double totalRoundWin, int totalSpinsUsed)
@@ -679,7 +895,40 @@ public class GameManager : MonoBehaviour
 
     internal void CompleteFreeSpinPresentation()
     {
+        if (pendingFreeGamesBalance.HasValue)
+        {
+            playerData.balance = pendingFreeGamesBalance.Value;
+            pendingFreeGamesBalance = null;
+            uiManager?.UpdateBalanceDisplay();
+        }
+
         isFreeSpinPresentationPending = false;
+    }
+
+    internal void ApplyBalanceSync(double balance)
+    {
+        if (currentState == GameState.Spinning && lastResult == null)
+        {
+            // A sync can arrive before the result identifies a Free Games trigger.
+            BalanceSyncBeforeSpinResult = balance;
+            return;
+        }
+
+        if (AreBonusControlsLocked)
+        {
+            if (IsValidBonusBalance(balance))
+                pendingBonusBalance = balance;
+            return;
+        }
+
+        if (pendingFreeGamesBalance.HasValue)
+        {
+            pendingFreeGamesBalance = balance;
+            return;
+        }
+
+        playerData.balance = balance;
+        uiManager?.UpdateBalanceDisplay();
     }
 
     #endregion
@@ -688,21 +937,27 @@ public class GameManager : MonoBehaviour
 
     internal void OnDisconnected()
     {
-        slotView?.ClearTwinReelBox();
-        slotView?.ClearBatPresentation();
+        BalanceSyncBeforeSpinResult = null;
+        pendingBonusBalance = null;
+        bonusController?.CancelPresentation();
+        lastResult = null;
+        wildSpinsRemaining = null;
+        CancelWildContinuation();
         if (spinCoroutine != null)
         {
             StopCoroutine(spinCoroutine);
             spinCoroutine = null;
         }
+        uiManager?.HideBigWin();
+        slotView?.CancelSpinPresentation();
 
+        currentState = GameState.Idle;
         wasAutoPlayingBeforeFreeSpins = false;
         if (isAutoPlaying)
         {
             StopAutoPlay();
         }
 
-        currentState = GameState.Idle;
         // Note: The disconnection popup is shown by SocketIOManager.OnSocketDisconnected()
         // to avoid duplicates. GameManager only cleans up state here.
     }

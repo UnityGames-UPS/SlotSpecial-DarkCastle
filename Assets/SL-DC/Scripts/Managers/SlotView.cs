@@ -28,15 +28,38 @@ public class SlotView : MonoBehaviour
     private CanvasGroup activeTwinReelBox;
     private Tween twinReelFade;
 
+    [Header("Wild Reels")]
+    [Tooltip("Coffin and remaining-spin badge for each reel, from left to right.")]
+    [SerializeField] private WildReelView[] wildReelViews = System.Array.Empty<WildReelView>();
+    private IReadOnlyList<int> wildSpinsAtStart;
+    private float wildRevealEndsAt;
+    private readonly Dictionary<int, int> expiringWildReels = new Dictionary<int, int>();
+    private readonly HashSet<int> playedFinalCoffinTriggers = new HashSet<int>();
+    private Sequence wildReelExit;
+
+    [System.Serializable]
+    private sealed class WildReelView
+    {
+        public SkeletonGraphic coffin;
+        public GameObject remainingBadge;
+        public TMPro.TMP_Text remainingText;
+    }
+
     [Header("Bat Collection")]
     [Tooltip("One group per reel from left to right, with bats in top-to-bottom row order.")]
     [SerializeField] private RectTransform batHolder;
     [Tooltip("One group per reel from left to right, with sockets in fill order.")]
     [SerializeField] private RectTransform batBar;
-    [SerializeField, Min(0f)] private float batFlightDuration = 0.6f;
+    [SerializeField, Min(0f)] private float batFlightDuration = 1f;
+    [FormerlySerializedAs("batTrailWidth")]
+    [SerializeField, Min(0f)] private float batTrailStarSize = 44f;
+    [SerializeField, Min(0f)] private float batTrailLifetime = 0.50f;
+    [SerializeField] private Sprite[] batTrailStarSprites = System.Array.Empty<Sprite>();
+    [SerializeField] private Color batTrailColor = new Color(0.43f, 0.16f, 0.70f, 0.95f);
+    private RectTransform batTrailLayer;
     private BatReel[] batReels = System.Array.Empty<BatReel>();
     private IReadOnlyList<int> previousBatSocketCounts;
-    private ServerPayload pendingBatResult;
+    private SpinResult pendingSpinResult;
 
     private sealed class BatCell
     {
@@ -56,12 +79,15 @@ public class SlotView : MonoBehaviour
     {
         public readonly BatCell[] cells;
         public readonly RectTransform[] sockets;
+        public readonly Vector3[] socketHomeScales;
         public Sequence flight;
+        public BatFlightTrail trail;
 
         public BatReel(int rows, int socketCount)
         {
             cells = new BatCell[rows];
             sockets = new RectTransform[socketCount];
+            socketHomeScales = new Vector3[socketCount];
         }
     }
 
@@ -222,6 +248,26 @@ public class SlotView : MonoBehaviour
         {
             Debug.LogError("[SlotView] The scene reels, result cells, winboxes, and animation rows must match game:init.", this);
             return false;
+        }
+
+        if (wildReelViews.Length != ReelCount)
+        {
+            Debug.LogError("[SlotView] Assign one coffin and remaining-spin badge for each reel.", this);
+            return false;
+        }
+
+        foreach (WildReelView view in wildReelViews)
+        {
+            var skeletonData = view?.coffin?.SkeletonDataAsset?.GetSkeletonData(true);
+            if (skeletonData?.FindAnimation("Pop_Up") == null || skeletonData.FindAnimation("Trigger") == null ||
+                view.remainingBadge == null || view.remainingText == null)
+            {
+                Debug.LogError("[SlotView] Each Wild Reel needs a badge and a coffin with Pop_Up and Trigger clips.", this);
+                return false;
+            }
+
+            view.coffin.raycastTarget = false;
+            view.remainingText.raycastTarget = false;
         }
 
         foreach (SymbolInfo symbol in config.symbols)
@@ -483,7 +529,7 @@ public class SlotView : MonoBehaviour
 
     private bool TryPrepareSymbolAnimation(int column, int row, out SpineAnimController controller, bool landing = false)
     {
-        controller = GetSpineController(column, row);
+        controller = IsCoffinVisible(column) ? null : GetSpineController(column, row);
         if (controller == null || GetNormalResultImage(column, row) == null ||
             animationCells[column, row] == null || currentDisplayMatrix == null ||
             column >= currentDisplayMatrix.Count || currentDisplayMatrix[column] == null ||
@@ -563,6 +609,17 @@ public class SlotView : MonoBehaviour
 
         Image box = images[row];
         if (box == null) return null;
+
+        if (IsCoffinVisible(column))
+            visible = false;
+
+        if (visible && gameManager?.gameConfig?.scatterSymbolId is int scatterId &&
+            currentDisplayMatrix != null && column < currentDisplayMatrix.Count &&
+            currentDisplayMatrix[column] is List<int> symbols &&
+            row < symbols.Count && symbols[row] == scatterId)
+        {
+            visible = false;
+        }
 
         box.raycastTarget = false;
         box.gameObject.SetActive(visible);
@@ -845,11 +902,205 @@ public class SlotView : MonoBehaviour
 
     #endregion
 
+    #region Wild Reel Presentation
+
+    internal void ShowPendingWildSpins(IReadOnlyList<int> counts)
+    {
+        ResetWildReelExpiry();
+        wildSpinsAtStart = null;
+        wildRevealEndsAt = 0f;
+
+        for (int column = 0; column < ReelCount && column < wildReelViews.Length; column++)
+        {
+            SetWildReel(column, false, counts?[column]);
+        }
+    }
+
+    private bool IsCoffinVisible(int column)
+    {
+        return column >= 0 && column < wildReelViews.Length &&
+            wildReelViews[column]?.coffin != null && wildReelViews[column].coffin.gameObject.activeSelf;
+    }
+
+    private void ApplyWildResultColumn(int column)
+    {
+        SpinResult result = pendingSpinResult;
+        // A Twin Reel can land Wild without owning a Wild Reel award.
+        bool covered = wildSpinsAtStart?[column] > 0 &&
+            result?.wildReels?.Contains(column) == true;
+        bool hasNewAward = result?.batAwardedReels?.Contains(column) == true;
+        int? remaining = hasNewAward
+            ? wildSpinsAtStart?[column]
+            : result?.wildReelSpins?[column];
+
+        if (covered && remaining == 0)
+            expiringWildReels[column] = GetBatSocketCount(result.serverPayload?.batSockets, column, 0);
+
+        SetWildReel(column, covered, covered ? remaining : null);
+    }
+
+    private void RevealAwardedWildReels()
+    {
+        SpinResult result = pendingSpinResult;
+        if (result?.batAwardedReels == null)
+            return;
+
+        foreach (int column in result.batAwardedReels)
+            SetWildReel(column, true, result.wildReelSpins[column]);
+    }
+
+    internal IEnumerator WaitForWildReveal()
+    {
+        if (Time.time < wildRevealEndsAt)
+            yield return new WaitUntil(() => Time.time >= wildRevealEndsAt);
+    }
+
+    private void SetWildReel(int column, bool covered, int? remaining)
+    {
+        WildReelView view = wildReelViews[column];
+        if (view?.coffin == null || view.remainingBadge == null || view.remainingText == null)
+            return;
+
+        int count = remaining.GetValueOrDefault();
+        bool showBadge = count > 0 || (covered && remaining == 0);
+        view.remainingBadge.SetActive(showBadge);
+        if (showBadge)
+        {
+            var digits = new System.Text.StringBuilder();
+            foreach (char digit in count.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            {
+                digits.Append("<sprite name=\"Artboard 2_")
+                    .Append(digit - '0' + 1)
+                    .Append("\">");
+            }
+
+            view.remainingText.text = digits.ToString();
+        }
+
+        if (IsCoffinVisible(column) == covered)
+            return;
+
+        HideAnimationColumn(column);
+        reelTransforms[column].gameObject.SetActive(!covered);
+        view.coffin.gameObject.SetActive(covered);
+
+        if (!covered)
+        {
+            view.coffin.AnimationState?.ClearTracks();
+            return;
+        }
+
+        view.coffin.AnimationState.ClearTracks();
+        view.coffin.Skeleton.SetToSetupPose();
+        var reveal = view.coffin.AnimationState.SetAnimation(0, "Pop_Up", false);
+        wildRevealEndsAt = Mathf.Max(wildRevealEndsAt, Time.time + reveal.Animation.Duration);
+    }
+
+    internal IEnumerator PlayWildReelExpiry()
+    {
+        if (expiringWildReels.Count == 0)
+            yield break;
+
+        var triggers = new List<(SkeletonGraphic Coffin, Spine.AnimationState State, Spine.TrackEntry Entry)>();
+        foreach (int column in expiringWildReels.Keys)
+        {
+            SkeletonGraphic coffin = wildReelViews[column].coffin;
+            if (coffin == null || !coffin.isActiveAndEnabled)
+                continue;
+
+            var state = coffin.AnimationState;
+            triggers.Add((coffin, state, state.SetAnimation(1, "Trigger", false)));
+            playedFinalCoffinTriggers.Add(column);
+        }
+
+        if (triggers.Count > 0)
+        {
+            yield return new WaitUntil(() => triggers.TrueForAll(trigger =>
+                trigger.Coffin == null || !trigger.Coffin.isActiveAndEnabled ||
+                trigger.State.GetCurrent(1) != trigger.Entry || trigger.Entry.IsComplete));
+        }
+
+        foreach (var trigger in triggers)
+        {
+            if (trigger.Coffin != null && trigger.State.GetCurrent(1) == trigger.Entry)
+                trigger.State.SetEmptyAnimation(1, 0.1f);
+        }
+
+        const float growDuration = 0.12f;
+        const float shrinkDuration = 0.18f;
+        Sequence exit = null;
+
+        foreach (int column in expiringWildReels.Keys)
+        {
+            wildReelViews[column].remainingBadge.SetActive(false);
+            if (column >= batReels.Length)
+                continue;
+
+            BatReel reel = batReels[column];
+            for (int index = 0; index < reel.sockets.Length; index++)
+            {
+                RectTransform socket = reel.sockets[index];
+                if (socket == null || !socket.gameObject.activeSelf)
+                    continue;
+
+                exit ??= DOTween.Sequence().Pause();
+                exit.Insert(0f, socket.DOScale(reel.socketHomeScales[index] * 1.15f, growDuration)
+                    .SetEase(Ease.OutQuad));
+                exit.Insert(growDuration, socket.DOScale(Vector3.zero, shrinkDuration)
+                    .SetEase(Ease.InQuad));
+            }
+        }
+
+        if (exit != null)
+        {
+            wildReelExit = exit;
+            yield return exit.Play().WaitForCompletion();
+            wildReelExit = null;
+        }
+
+        SettleExpiredWildReelSockets();
+    }
+
+    private void SettleExpiredWildReelSockets()
+    {
+        foreach (var expiry in expiringWildReels)
+        {
+            if (expiry.Key >= batReels.Length)
+                continue;
+
+            BatReel reel = batReels[expiry.Key];
+            SetBatSocketCount(reel, 0);
+            if (expiry.Value > 0)
+                SetBatSocketCount(reel, expiry.Value);
+        }
+
+        expiringWildReels.Clear();
+    }
+
+    private void ResetWildReelExpiry()
+    {
+        wildReelExit?.Kill();
+        wildReelExit = null;
+        foreach (int column in expiringWildReels.Keys)
+        {
+            GameObject badge = wildReelViews[column]?.remainingBadge;
+            if (badge != null)
+                badge.SetActive(false);
+        }
+
+        SettleExpiredWildReelSockets();
+        playedFinalCoffinTriggers.Clear();
+    }
+
+    #endregion
+
     #region Bat Collection
 
     private void BindBatVisuals(int socketCount)
     {
-        ClearBatPresentation();
+        ResetBatFlights();
+        ResetWildReelExpiry();
+        ResetBatSockets();
         batReels = System.Array.Empty<BatReel>();
         if (socketCount <= 0 || (batHolder == null && batBar == null)) return;
 
@@ -881,6 +1132,7 @@ public class SlotView : MonoBehaviour
             {
                 if (!(sockets.GetChild(index) is RectTransform socket)) return;
                 reel.sockets[index] = socket;
+                reel.socketHomeScales[index] = socket.localScale;
             }
             reels[column] = reel;
         }
@@ -899,23 +1151,33 @@ public class SlotView : MonoBehaviour
         return counts != null && column < counts.Count ? counts[column] : fallback;
     }
 
+    private int GetBatResultDisplayCount(int column, int resultCount)
+    {
+        return expiringWildReels.ContainsKey(column)
+            ? Mathf.Max(resultCount, GetBatSocketCount(previousBatSocketCounts, column, 0))
+            : resultCount;
+    }
+
     private static void SetBatSocketCount(BatReel reel, int count)
     {
         for (int index = 0; index < reel.sockets.Length; index++)
         {
             RectTransform socket = reel.sockets[index];
-            if (socket != null) socket.gameObject.SetActive(index < count);
+            if (socket == null) continue;
+
+            socket.gameObject.SetActive(index < count);
+            socket.localScale = reel.socketHomeScales[index];
         }
     }
 
-    internal void SetBatsForResult(ServerPayload payload)
+    internal void SetSpinResult(SpinResult result)
     {
-        if (isActiveAndEnabled) pendingBatResult = payload;
+        if (isActiveAndEnabled) pendingSpinResult = result;
     }
 
     private void ShowLandingBats(int column)
     {
-        List<List<bool>> bats = pendingBatResult?.bats;
+        List<List<bool>> bats = pendingSpinResult?.serverPayload?.bats;
         if (column >= batReels.Length || bats == null) return;
 
         BatCell[] cells = batReels[column].cells;
@@ -929,7 +1191,7 @@ public class SlotView : MonoBehaviour
 
     private void UpdateLandingBats(int column, RectTransform reel)
     {
-        if (column >= batReels.Length || pendingBatResult?.bats == null) return;
+        if (column >= batReels.Length || pendingSpinResult?.serverPayload?.bats == null) return;
 
         float offset = reel.anchoredPosition.y - reelRestingY[column];
         Vector3 worldOffset = reel.parent.TransformVector(0f, offset, 0f);
@@ -943,11 +1205,12 @@ public class SlotView : MonoBehaviour
 
     private void PlayBatFlights(int column)
     {
-        if (column >= batReels.Length || pendingBatResult == null) return;
+        ServerPayload payload = pendingSpinResult?.serverPayload;
+        if (column >= batReels.Length || payload == null) return;
 
         BatReel reel = batReels[column];
         int nextSocket = Mathf.Clamp(GetBatSocketCount(previousBatSocketCounts, column, 0), 0, reel.sockets.Length);
-        int resultCount = GetBatSocketCount(pendingBatResult.batSockets, column, nextSocket);
+        int resultCount = GetBatSocketCount(payload.batSockets, column, nextSocket);
         Sequence flight = null;
 
         foreach (BatCell cell in reel.cells)
@@ -959,14 +1222,18 @@ public class SlotView : MonoBehaviour
                 continue;
             }
 
-            if (flight == null) flight = DOTween.Sequence();
-            AppendBatFlight(flight, cell, reel.sockets[nextSocket]);
+            if (flight == null)
+            {
+                flight = DOTween.Sequence();
+                reel.trail = GetBatFlightTrail(column);
+            }
+            AppendBatFlight(flight, cell, reel.sockets[nextSocket], reel.trail);
             nextSocket++;
         }
 
         if (flight == null)
         {
-            SetBatSocketCount(reel, resultCount);
+            SetBatSocketCount(reel, GetBatResultDisplayCount(column, resultCount));
             return;
         }
 
@@ -980,26 +1247,77 @@ public class SlotView : MonoBehaviour
         });
     }
 
-    private void AppendBatFlight(Sequence flight, BatCell cell, RectTransform socket)
+    private BatFlightTrail GetBatFlightTrail(int column)
+    {
+        if (batTrailLayer == null)
+        {
+            batTrailLayer = CreateBatTrailRect(batHolder.parent, "Bat Flight Trails");
+            batTrailLayer.SetSiblingIndex(batHolder.GetSiblingIndex());
+        }
+
+        while (batTrailLayer.childCount <= column)
+        {
+            RectTransform reelTrail = CreateBatTrailRect(batTrailLayer, $"Reel {batTrailLayer.childCount + 1}");
+            reelTrail.gameObject.AddComponent<BatFlightTrail>();
+        }
+
+        BatFlightTrail trail = batTrailLayer.GetChild(column).GetComponent<BatFlightTrail>();
+        trail.SetStarSprites(batTrailStarSprites);
+        trail.color = batTrailColor;
+        return trail;
+    }
+
+    private static RectTransform CreateBatTrailRect(Transform parent, string name)
+    {
+        var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        return rect;
+    }
+
+    private void AppendBatFlight(
+        Sequence flight, BatCell cell, RectTransform socket, BatFlightTrail trail)
     {
         RectTransform bat = cell.transform;
         Vector3 startAngles = bat.localEulerAngles;
-
         Vector3 start = bat.localPosition;
         Vector3 end = bat.parent.InverseTransformPoint(socket.position);
         Vector3 delta = end - start;
         Vector3 center = (start + end) * 0.5f - new Vector3(delta.y, -delta.x, 0f) * 0.5f;
+        float trailWindow = batFlightDuration > 0f
+            ? Mathf.Clamp01(batTrailLifetime / batFlightDuration)
+            : 0f;
 
-        flight.Append(DOVirtual.Float(0f, 1f, batFlightDuration, progress =>
+        Vector3 PointOnArc(float progress)
         {
             Vector3 point = center + Quaternion.AngleAxis(90f * progress, Vector3.forward) * (start - center);
             point.z = Mathf.Lerp(start.z, end.z, progress);
-            bat.localPosition = point;
+            return point;
+        }
+
+        Matrix4x4 batToTrail = trail.rectTransform.worldToLocalMatrix * bat.parent.localToWorldMatrix;
+        System.Func<float, Vector3> samplePath = time =>
+        {
+            float progress = DOVirtual.EasedValue(0f, 1f, time, Ease.InOutSine);
+            Vector3 point = batToTrail.MultiplyPoint3x4(PointOnArc(progress));
+            point.z = 0f;
+            return point;
+        };
+
+        flight.Append(DOVirtual.Float(0f, 1f, batFlightDuration, time =>
+        {
+            float progress = DOVirtual.EasedValue(0f, 1f, time, Ease.InOutSine);
+            bat.localPosition = PointOnArc(progress);
             bat.localEulerAngles = new Vector3(
-                startAngles.x, startAngles.y, Mathf.LerpAngle(startAngles.z, 0f, progress));
-        }).SetEase(Ease.InOutSine));
+                startAngles.x, startAngles.y, Mathf.LerpAngle(startAngles.z, -30f, progress));
+            trail.Draw(samplePath, time, trailWindow, batTrailStarSize);
+        }).SetEase(Ease.Linear));
         flight.AppendCallback(() =>
         {
+            trail.Clear();
             ResetBatCell(cell);
             socket.gameObject.SetActive(true);
         });
@@ -1016,27 +1334,36 @@ public class SlotView : MonoBehaviour
 
     private void ResetBatFlights()
     {
-        pendingBatResult = null;
+        pendingSpinResult = null;
         foreach (BatReel reel in batReels)
         {
             reel.flight?.Kill();
             reel.flight = null;
+            if (reel.trail != null)
+                reel.trail.Clear();
             foreach (BatCell cell in reel.cells)
                 ResetBatCell(cell);
         }
     }
 
-    internal void ClearBatPresentation()
+    private void ResetBatSockets()
     {
-        ResetBatFlights();
         previousBatSocketCounts = null;
         SyncBatSockets(null);
     }
 
     private void FinishBatsWithoutFlight()
     {
-        if (pendingBatResult?.batSockets != null)
-            SyncBatSockets(pendingBatResult.batSockets);
+        List<int> sockets = pendingSpinResult?.serverPayload?.batSockets;
+        if (sockets != null)
+        {
+            for (int column = 0; column < batReels.Length; column++)
+            {
+                int resultCount = GetBatSocketCount(sockets, column, 0);
+                SetBatSocketCount(batReels[column], GetBatResultDisplayCount(column, resultCount));
+            }
+        }
+        RevealAwardedWildReels();
         ResetBatFlights();
     }
 
@@ -1044,12 +1371,13 @@ public class SlotView : MonoBehaviour
 
     #region Spin Animation
 
-    internal void StartSpin()
+    internal void StartSpin(IReadOnlyList<int> wildSpinsRemaining)
     {
         if (isSpinning || !HasValidResultCells(true)) return;
         if (symbolInfoCard != null) symbolInfoCard.HideCard();
 
         KillAllTweens();
+        wildSpinsAtStart = wildSpinsRemaining;
         FadeOutTwinReelBox();
         previousBatSocketCounts = gameManager?.CurrentServerState?.batSockets;
         SyncBatSockets(previousBatSocketCounts);
@@ -1064,6 +1392,8 @@ public class SlotView : MonoBehaviour
             reelCycleCount[column] = 0;
             reelHasStopped[column] = false;
             reelResultPrepared[column] = false;
+            int? remaining = wildSpinsAtStart?[column];
+            SetWildReel(column, remaining > 0, remaining);
             StartReelCycle(column);
         }
     }
@@ -1282,6 +1612,7 @@ public class SlotView : MonoBehaviour
                 SetResultSymbols(col, resultMatrix[col]);
                 HideAnimationColumn(col);
                 SetReelY(col, reelRestingY[col]);
+                ApplyWildResultColumn(col);
             }
             FinishBatsWithoutFlight();
             onComplete?.Invoke();
@@ -1302,6 +1633,7 @@ public class SlotView : MonoBehaviour
                 SetResultSymbols(col, resultMatrix[col]);
                 HideAnimationColumn(col);
                 SetReelY(col, reelRestingY[col]);
+                ApplyWildResultColumn(col);
             }
             FinishBatsWithoutFlight();
             onComplete?.Invoke();
@@ -1353,7 +1685,8 @@ public class SlotView : MonoBehaviour
                 batReels, reel => reel.flight?.IsActive() != true));
         }
 
-        pendingBatResult = null;
+        RevealAwardedWildReels();
+        pendingSpinResult = null;
         isSpinning = false;
         stopSpinCoroutine = null;
         onComplete?.Invoke();
@@ -1398,6 +1731,7 @@ public class SlotView : MonoBehaviour
             .OnComplete(() =>
             {
                 UpdateLandingBats(columnIndex, reel);
+                ApplyWildResultColumn(columnIndex);
                 landingPopups[columnIndex] = PlayLandingPopups(columnIndex);
                 reelHasStopped[columnIndex] = true;
                 AudioManager.Instance?.PlayReelStop();
@@ -1582,6 +1916,62 @@ public class SlotView : MonoBehaviour
         }
     }
 
+    internal IEnumerator PlayBonusTrigger(List<ServerLineWinPosition> positions,
+        System.Func<bool> continuePlayback)
+    {
+        var bonusPositions = ResolveBonusTriggerPositions(positions);
+        if (bonusPositions.Count == 0 || !continuePlayback())
+            yield break;
+
+        KillWinTweens();
+        yield return AnimateWinPositions(bonusPositions, 1, continuePlayback, showWinBoxes: false);
+    }
+
+    private HashSet<int> ResolveBonusTriggerPositions(List<ServerLineWinPosition> positions)
+    {
+        var bonusPositions = new HashSet<int>();
+        if (currentDisplayMatrix == null || gameManager?.gameConfig == null)
+            return bonusPositions;
+
+        int bonusSymbolId = gameManager.gameConfig.bonusSymbolId;
+        if (positions != null)
+        {
+            foreach (var position in positions)
+            {
+                if (position == null) continue;
+                var coordinates = position.position;
+                int row = position.row ?? (coordinates?.Count >= 2 ? coordinates[0] : -1);
+                int column = position.col ?? (coordinates?.Count >= 2 ? coordinates[1] : -1);
+                if (IsLandedBonusSymbol(column, row, bonusSymbolId))
+                    bonusPositions.Add(row * ReelCount + column);
+            }
+        }
+
+        if (bonusPositions.Count == 0)
+        {
+            for (int column = 0; column < ReelCount; column++)
+            {
+                for (int row = 0; row < VisibleRowCount; row++)
+                {
+                    if (IsLandedBonusSymbol(column, row, bonusSymbolId))
+                        bonusPositions.Add(row * ReelCount + column);
+                }
+            }
+        }
+
+        return bonusPositions;
+    }
+
+    private bool IsLandedBonusSymbol(int column, int row, int symbolId)
+    {
+        if (column < 0 || column >= ReelCount || column >= currentDisplayMatrix.Count ||
+            row < 0 || row >= VisibleRowCount)
+            return false;
+
+        var reel = currentDisplayMatrix[column];
+        return reel != null && row < reel.Count && reel[row] == symbolId;
+    }
+
     private void AnimateSymbolSingleLoop(int column, int row, int loopCount = 1)
     {
         Canvas.ForceUpdateCanvases();
@@ -1648,8 +2038,9 @@ public class SlotView : MonoBehaviour
         HideAllWinLineTexts();
         HideWinLinePresentation();
 
-        if (freeSpinTrigger || gameManager?.isInFreeSpins == true ||
-            gameManager?.isAutoPlaying == true || displayWinLines.Count == 0)
+        if (freeSpinTrigger || gameManager?.AreBonusControlsLocked == true || gameManager?.isInFreeSpins == true ||
+            gameManager?.isAutoPlaying == true || gameManager?.AreWildSpinControlsLocked == true ||
+            displayWinLines.Count == 0)
         {
             KillWinTweens(false);
             winAnimationCoroutine = null;
@@ -1671,7 +2062,8 @@ public class SlotView : MonoBehaviour
     }
 
     private IEnumerator AnimateWinPositions(
-        IEnumerable<int> flatPositions, int loopCount)
+        IEnumerable<int> flatPositions, int loopCount, System.Func<bool> continuePlayback = null,
+        bool showWinBoxes = true)
     {
         int reelCount = ReelCount;
         if (flatPositions == null || reelCount == 0) yield break;
@@ -1680,6 +2072,7 @@ public class SlotView : MonoBehaviour
         float duration = loopDuration * Mathf.Max(1, loopCount);
         var active = new List<(int column, int row, SpineAnimController controller, ImageAnimation winBox)>();
         var preparedPositions = new HashSet<int>();
+        var triggeredCoffins = new HashSet<int>();
         Canvas.ForceUpdateCanvases();
 
         foreach (int flatIndex in flatPositions)
@@ -1690,9 +2083,21 @@ public class SlotView : MonoBehaviour
 
             int row = flatIndex / reelCount;
             int column = flatIndex % reelCount;
+            if (IsCoffinVisible(column))
+            {
+                if (showWinBoxes && !playedFinalCoffinTriggers.Contains(column) && triggeredCoffins.Add(column))
+                {
+                    var state = wildReelViews[column].coffin.AnimationState;
+                    var trigger = state.SetAnimation(1, "Trigger", false);
+                    state.AddEmptyAnimation(1, 0.1f, trigger.Animation.Duration);
+                }
+
+                continue;
+            }
+
             if (TryPrepareSymbolAnimation(column, row, out var controller))
             {
-                ImageAnimation winBox = SetWinBoxVisible(column, row, true);
+                ImageAnimation winBox = showWinBoxes ? SetWinBoxVisible(column, row, true) : null;
                 active.Add((column, row, controller, winBox));
             }
         }
@@ -1709,7 +2114,7 @@ public class SlotView : MonoBehaviour
             yield return null;
             elapsed += Time.deltaTime;
             // The looping Spine track would wrap at the start of the next cycle.
-            if (elapsed >= duration) break;
+            if (elapsed >= duration || continuePlayback?.Invoke() == false) break;
 
             foreach (var symbol in active)
             {
@@ -1901,8 +2306,22 @@ public class SlotView : MonoBehaviour
         winTweens.Add(sequence);
     }
 
+    internal void PrepareForFreeGamesTransition()
+    {
+        KillWinTweens();
+    }
+
     private void KillWinTweens(bool stopCoroutine = true)
     {
+        for (int column = 0; column < ReelCount; column++)
+        {
+            if (!IsCoffinVisible(column)) continue;
+
+            var state = wildReelViews[column].coffin.AnimationState;
+            if (state?.GetCurrent(1) != null)
+                state.SetEmptyAnimation(1, 0f);
+        }
+
         HideAllWinBoxes();
         foreach (var tween in winTweens)
         {
@@ -1966,19 +2385,38 @@ public class SlotView : MonoBehaviour
         }
 
         KillWinTweens();
+        ResetWildReelExpiry();
     }
 
     #region Cleanup
 
+    internal void CancelSpinPresentation()
+    {
+        bool wasSpinning = isSpinning;
+        isSpinning = false;
+        pendingResultMatrix = null;
+        KillAllTweens();
+        if (wasSpinning)
+        {
+            AudioManager.Instance?.StopSpinningReel();
+            for (int column = 0; column < ReelCount; column++)
+                SetReelY(column, reelRestingY[column]);
+        }
+
+        ClearTwinReelBox();
+        ResetBatSockets();
+        ShowPendingWildSpins(null);
+    }
+
     private void OnDisable()
     {
-        ClearTwinReelBox();
-        ClearBatPresentation();
+        CancelSpinPresentation();
     }
 
     private void OnDestroy()
     {
-        KillAllTweens();
+        if (batTrailLayer != null)
+            Destroy(batTrailLayer.gameObject);
     }
 
     #endregion

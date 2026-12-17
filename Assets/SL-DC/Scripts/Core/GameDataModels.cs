@@ -241,6 +241,48 @@ public class ServerPlayerBalance
 }
 
 [Serializable]
+public sealed class ServerBonusState
+{
+    public bool active;
+    public int row = -1;
+    public List<int> itemCounts;
+    public double totalBonusWin;
+}
+
+[Serializable]
+public sealed class ServerBonusResponse
+{
+    public ServerPlayerBalance player;
+    public ServerBonusPickResult payload;
+}
+
+[Serializable]
+public sealed class ServerBonusPickResult
+{
+    [JsonProperty(Required = Required.Always)] public int row;
+    [JsonProperty(Required = Required.Always)] public int index;
+    [JsonProperty(Required = Required.Always)] public string pickType;
+    [JsonProperty(Required = Required.Always)] public double multiplier;
+    [JsonProperty(Required = Required.Always)] public double win;
+    [JsonProperty(Required = Required.Always)] public double totalBonusWin;
+    [JsonProperty(Required = Required.Always)] public bool isOver;
+    public int nextRow = -1;
+    public List<ServerBonusReveal> unclicked;
+    public Dictionary<int, List<ServerBonusReveal>> unclickedRows;
+    public int? freeSpinsRemaining;
+    public ServerBonusState bonusState;
+}
+
+[Serializable]
+public sealed class ServerBonusReveal
+{
+    [JsonProperty(Required = Required.Always)] public int index;
+    [JsonProperty(Required = Required.Always)] public string pickType;
+    [JsonProperty(Required = Required.Always)] public double multiplier;
+    [JsonProperty(Required = Required.Always)] public double value;
+}
+
+[Serializable]
 public class ServerPayload
 {
     public List<List<string>> matrix;
@@ -252,6 +294,7 @@ public class ServerPayload
     public bool bonusActive;
     public Newtonsoft.Json.Linq.JToken bonusState;
     public List<int> batSockets;
+    public ServerBatFeatureResult batFeature;
     public List<int> wildReelSpins;
     public bool isFreeSpin;
     public double? totalFreeSpinsWin;
@@ -268,6 +311,20 @@ public class ServerPayload
     public int freeSpinsAwarded;
     public ServerFreeGamesState freeGames;
     public double globalMultiplier = 1;
+}
+
+[Serializable]
+public class ServerBatFeatureResult
+{
+    public bool triggered;
+    public List<ServerBatReelAward> triggers;
+}
+
+[Serializable]
+public class ServerBatReelAward
+{
+    public int? reel;
+    public int spinsAwarded;
 }
 
 [Serializable]
@@ -444,6 +501,9 @@ public class SpinResult
 {
     public ServerInitState serverState;
     public ServerPayload serverPayload;
+    public HashSet<int> wildReels;
+    public HashSet<int> batAwardedReels;
+    public List<int> wildReelSpins;
     public double? totalFreeSpinsWin;
     public List<List<int>> resultMatrix;  // Client uses int matrix
     public double winAmount;
@@ -602,6 +662,9 @@ public static class InitDataConverter
 
         foreach (ServerSymbolInfo symbol in serverData.uiData.paylines.symbols)
         {
+            var payouts = new double[config.reelCount + 1];
+            symbol.payout.CopyTo(payouts, payouts.Length - symbol.payout.Count);
+
             config.symbols.Add(new SymbolInfo
             {
                 id = symbol.id,
@@ -609,12 +672,9 @@ public static class InitDataConverter
                 description = symbol.description,
                 group = symbol.group,
                 minMatch = symbol.minMatch,
-                payouts = new List<double>(symbol.payout),
+                payouts = payouts.ToList(),
                 multipliers = symbol.minMatch > 0
-                    ? symbol.payout
-                        .Skip(symbol.minMatch)
-                        .Take(config.reelCount - symbol.minMatch + 1)
-                        .ToList()
+                    ? payouts.Skip(symbol.minMatch).ToList()
                     : new List<double>(),
                 isWild = symbol.id == config.wildSymbolId,
                 isScatter = symbol.id == config.scatterSymbolId
@@ -654,13 +714,12 @@ public static class InitDataConverter
         }
 
         List<ServerSymbolInfo> symbols = serverData.uiData.paylines.symbols;
-        if (symbols.Count == 0 || symbols.Any(symbol => symbol == null || symbol.id < 0 ||
-                symbol.minMatch < 0 || symbol.minMatch > data.matrix.x ||
-                symbol.payout == null || symbol.payout.Count != data.matrix.x + 1 ||
-                symbol.payout.Any(value => !IsNonNegativeFinite(value))) ||
+        if (symbols.Count == 0 ||
+            symbols.Any(symbol => symbol == null || symbol.id < 0 ||
+                !HasValidPayouts(symbol, data.matrix.x)) ||
             symbols.Select(symbol => symbol.id).Distinct().Count() != symbols.Count)
         {
-            throw new ArgumentException("Initialization symbols must have unique IDs and payouts indexed by match count.");
+            throw new ArgumentException("Initialization symbols must have unique IDs and valid payout tables.");
         }
 
         ServerFeatures features = serverData.features;
@@ -706,6 +765,22 @@ public static class InitDataConverter
         }
     }
 
+    private static bool HasValidPayouts(ServerSymbolInfo symbol, int reelCount)
+    {
+        if (symbol.minMatch < 0 || symbol.minMatch > reelCount || symbol.payout == null)
+        {
+            return false;
+        }
+
+        int compactPayoutCount = symbol.minMatch == 0
+            ? 0
+            : reelCount - symbol.minMatch + 1;
+
+        return (symbol.payout.Count == reelCount + 1 ||
+                symbol.payout.Count == compactPayoutCount) &&
+               symbol.payout.All(IsNonNegativeFinite);
+    }
+
     private static bool IsNonNegativeFinite(double value)
     {
         return !double.IsNaN(value) && !double.IsInfinity(value) && value >= 0;
@@ -736,6 +811,8 @@ public static class InitDataConverter
             ?? CalculateNewBalance(currentBalance, winAmount);
         List<List<int>> resultMatrix = ConvertMatrix(
             serverResponse.payload.matrix ?? serverResponse.matrix, gameConfig);
+        int reelCount = resultMatrix.Count;
+        List<int> wildReelSpins = ReadWildReelSpins(serverResponse.payload, reelCount);
         List<WinLine> winLines = ConvertWinningLines(serverResponse.payload.lineWins, gameConfig);
         int scatterCount = CountSymbol(resultMatrix, gameConfig?.scatterSymbolId ?? 1);
         FreeSpinData freeSpinData = ConvertFreeSpinData(serverResponse.payload);
@@ -755,6 +832,10 @@ public static class InitDataConverter
         var result = new SpinResult
         {
             serverPayload = serverResponse.payload,
+            wildReels = new HashSet<int>(serverResponse.payload.wildReels
+                ?.Where(reel => reel >= 0 && reel < reelCount) ?? Enumerable.Empty<int>()),
+            batAwardedReels = ReadBatAwardedReels(serverResponse.payload.batFeature, wildReelSpins),
+            wildReelSpins = wildReelSpins,
             totalFreeSpinsWin = serverResponse.payload.totalFreeSpinsWin,
             serverState = serverResponse.payload.batSockets != null && serverResponse.payload.wildReelSpins != null
                 ? new ServerInitState
@@ -762,7 +843,7 @@ public static class InitDataConverter
                     freeSpinsRemaining = Math.Max(0, serverResponse.payload.freeSpinsRemaining),
                     isFreeGame = serverResponse.payload.freeSpinsRemaining > 0,
                     batSockets = serverResponse.payload.batSockets,
-                    wildReelSpins = serverResponse.payload.wildReelSpins,
+                    wildReelSpins = wildReelSpins,
                     bonus = serverResponse.payload.bonusState
                 }
                 : null,
@@ -804,6 +885,37 @@ public static class InitDataConverter
         };
 
         return result;
+    }
+
+    private static List<int> ReadWildReelSpins(ServerPayload payload, int reelCount)
+    {
+        List<int> counts = payload.wildReelSpins;
+        if (counts == null)
+            return null;
+
+        if (counts.Count == reelCount && counts.All(count => count >= 0))
+            return counts;
+
+        UnityEngine.Debug.LogWarning("[Wild] Invalid remaining-spin counters.");
+        return null;
+    }
+
+    private static HashSet<int> ReadBatAwardedReels(ServerBatFeatureResult feature, IReadOnlyList<int> wildReelSpins)
+    {
+        var reels = new HashSet<int>();
+        if (feature?.triggered != true || feature.triggers == null || wildReelSpins == null)
+            return reels;
+
+        foreach (ServerBatReelAward award in feature.triggers)
+        {
+            if (award?.reel is int reel && reel >= 0 && reel < wildReelSpins.Count &&
+                award.spinsAwarded > 0 && wildReelSpins[reel] > 0)
+            {
+                reels.Add(reel);
+            }
+        }
+
+        return reels;
     }
 
     private static FreeSpinData ConvertFreeSpinData(ServerPayload payload)

@@ -10,6 +10,8 @@ public class OCController : MonoBehaviour
     [SerializeField] private CanvasScaler canvasScaler;
     [SerializeField] private Transform slotObject;
     [SerializeField] private RectTransform gameLogo;
+    [SerializeField] private RectTransform bonusBoard;
+    [SerializeField, Min(0.01f)] private float portraitBonusBoardScale = 1f;
     [SerializeField] private List<RectTransform> resizedObjects = new List<RectTransform>();
     [SerializeField] private List<RectTransform> squareResizedObjects = new List<RectTransform>();
 
@@ -195,6 +197,15 @@ public class OCController : MonoBehaviour
                 slotObject.localScale = targetScale;
                 slotObject.localPosition = targetPosition;
             }
+        }
+
+        if (bonusBoard != null)
+        {
+            Vector3 targetScale = Vector3.one * (isMobilePortrait ? portraitBonusBoardScale : 1f);
+            if (transitionDuration > 0f)
+                activeTweens.Add(bonusBoard.DOScale(targetScale, transitionDuration).SetEase(Ease.OutCubic));
+            else
+                bonusBoard.localScale = targetScale;
         }
 
         if (gameLogo != null)
