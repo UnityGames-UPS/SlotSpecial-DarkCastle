@@ -385,6 +385,8 @@ public class GameManager : MonoBehaviour
         if (AreBonusControlsLocked)
         {
             var triggeringResult = lastResult;
+            AudioManager.Instance?.PlayBonusBg();
+            AudioManager.Instance?.PlayBonusHit();
             if (slotView != null)
             {
                 yield return slotView.PlayBonusTrigger(triggeringResult?.serverPayload?.bonus?.positions,
@@ -392,10 +394,18 @@ public class GameManager : MonoBehaviour
             }
 
             if (!socketManager.isConnected || lastResult != triggeringResult)
+            {
+                AudioManager.Instance?.StopBonusHit();
+                AudioManager.Instance?.StopBonusBg();
                 yield break;
+            }
 
             if (bonusController == null || !bonusController.Open(pendingBonus, triggeringResult?.winAmount ?? 0d, CompleteBonus))
+            {
+                AudioManager.Instance?.StopBonusHit();
+                AudioManager.Instance?.StopBonusBg();
                 popupManager?.ShowDisconnectionPopup("The bonus could not open. Please restart the game.");
+            }
 
             yield break;
         }
@@ -949,6 +959,7 @@ public class GameManager : MonoBehaviour
             spinCoroutine = null;
         }
         uiManager?.HideBigWin();
+        uiManager?.StopFeatureWinAudio();
         slotView?.CancelSpinPresentation();
 
         currentState = GameState.Idle;

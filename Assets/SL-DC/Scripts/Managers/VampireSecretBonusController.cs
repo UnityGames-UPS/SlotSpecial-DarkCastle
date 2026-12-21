@@ -106,7 +106,8 @@ public sealed class VampireSecretBonusController : MonoBehaviour
     private Tween presentationTween;
     private Tween boardWinTween;
     private bool hasPresentationSnapshot;
-    private (bool active, bool interactable, bool blocksRaycasts) originalSlot;
+    private (bool active, bool interactable, bool blocksRaycasts, bool freeGamesMidWasActive)
+        originalSlot;
 
     private void Awake()
     {
@@ -251,12 +252,14 @@ public sealed class VampireSecretBonusController : MonoBehaviour
         phase = Phase.EnteringBoard;
         startButton.interactable = false;
         uiManager.SetBonusBottomActions();
+        AudioManager.Instance?.StopBonusHit();
         AudioManager.Instance?.PlayButton();
         StartCoroutine(EnterBoard());
     }
 
     private IEnumerator EnterBoard()
     {
+        AudioManager.Instance?.PlayFeatureTransition();
         SetBackground(bonusBackground);
         SetMainSlotActive(false);
         boardFade.alpha = 0f;
@@ -288,7 +291,9 @@ public sealed class VampireSecretBonusController : MonoBehaviour
 
     private void SavePresentation()
     {
-        originalSlot = (reels.gameObject.activeSelf, reels.interactable, reels.blocksRaycasts);
+        bool freeGamesMidWasActive = uiManager.SetFreeGamesMidPanelActiveForBonus(false);
+        originalSlot = (reels.gameObject.activeSelf, reels.interactable,
+            reels.blocksRaycasts, freeGamesMidWasActive);
         hasPresentationSnapshot = true;
         reels.interactable = false;
         reels.blocksRaycasts = false;
@@ -361,6 +366,7 @@ public sealed class VampireSecretBonusController : MonoBehaviour
         StopPickTimeout();
         phase = Phase.Revealing;
         rows[pick.row].chests[pick.index].revealed = true;
+        AudioManager.Instance?.PlayChestOpening(pick.pickType == "COLLECT");
         StartCoroutine(PresentPick(pick));
         return true;
     }
@@ -453,6 +459,10 @@ public sealed class VampireSecretBonusController : MonoBehaviour
         var tracks = new List<Spine.TrackEntry>(reveals.Count);
         foreach (var reveal in reveals)
             tracks.Add(PlayChestAnimation(reveal.chest, "Trigger", false));
+        if (reveals.Exists(reveal => reveal.result.pickType != "COLLECT"))
+            AudioManager.Instance?.PlayChestOpening(false);
+        if (reveals.Exists(reveal => reveal.result.pickType == "COLLECT"))
+            AudioManager.Instance?.PlayChestOpening(true);
 
         yield return new WaitUntil(() => tracks.TrueForAll(track => track.IsComplete));
 
@@ -707,6 +717,8 @@ public sealed class VampireSecretBonusController : MonoBehaviour
 
     internal void CancelPresentation()
     {
+        AudioManager.Instance?.StopBonusHit();
+        AudioManager.Instance?.StopBonusBg();
         StopAllCoroutines();
         if (uiManager != null)
             uiManager.SetBonusBottomActions();
@@ -735,6 +747,9 @@ public sealed class VampireSecretBonusController : MonoBehaviour
             }
 
             SetMainSlotActive(originalSlot.active);
+            if (originalSlot.freeGamesMidWasActive && uiManager != null)
+                uiManager.SetFreeGamesMidPanelActiveForBonus(true);
+
             hasPresentationSnapshot = false;
         }
 

@@ -353,6 +353,7 @@ public class UIManager : MonoBehaviour
     {
         OrientationChange.OnOrientationChanged -= HandleOrientationChangedForWheelButtons;
         HideBigWin();
+        StopFeatureWinAudio();
 
         foreach (var entry in hoverTextOrigins)
         {
@@ -1513,8 +1514,7 @@ public class UIManager : MonoBehaviour
     {
         if (freeGamesFeaturePanel) freeGamesFeaturePanel.SetActive(rootActive);
         if (freeGamesStartPanel) freeGamesStartPanel.SetActive(startActive);
-        if (freeGamesMidPanel) freeGamesMidPanel.SetActive(midActive);
-        if (gameLogo) gameLogo.SetActive(!(rootActive && midActive && IsPortraitMode()));
+        SetFreeGamesMidPanelState(rootActive, midActive);
         if (freeGamesEndPanel) freeGamesEndPanel.SetActive(endActive);
 
         if (freeGamesBlackFilm)
@@ -1533,6 +1533,25 @@ public class UIManager : MonoBehaviour
         if (portraitGreyFilm) portraitGreyFilm.SetActive(false);
     }
 
+    internal bool SetFreeGamesMidPanelActiveForBonus(bool active)
+    {
+        if (!isFreeGamesFeatureActive || !freeGamesFeaturePanel ||
+            !freeGamesFeaturePanel.activeSelf || !freeGamesMidPanel)
+            return false;
+
+        bool wasActive = freeGamesMidPanel.activeSelf;
+        if (wasActive != active)
+            SetFreeGamesMidPanelState(rootActive: true, midActive: active);
+
+        return wasActive;
+    }
+
+    private void SetFreeGamesMidPanelState(bool rootActive, bool midActive)
+    {
+        if (freeGamesMidPanel) freeGamesMidPanel.SetActive(midActive);
+        if (gameLogo) gameLogo.SetActive(!(rootActive && midActive && IsPortraitMode()));
+    }
+
     internal void OnFreeSpinsStarted(int spins, double triggeringGameWin, bool resumeExisting = false)
     {
         OnFreeSpinsTriggered(spins, triggeringGameWin, resumeExisting);
@@ -1548,7 +1567,11 @@ public class UIManager : MonoBehaviour
         if (freeGamesFeaturePanel == null)
         {
             ShowLegacyFreeGamesPopup(WinPopupType.FreeSpinTrigger, 0, spinsAwarded,
-                () => StartFreeSpinsSequence(spinsAwarded));
+                () =>
+                {
+                    AudioManager.Instance?.PlayFeatureTransition();
+                    StartFreeSpinsSequence(spinsAwarded);
+                });
             return;
         }
 
@@ -1699,6 +1722,7 @@ public class UIManager : MonoBehaviour
         freeGamesTotalWinSpriteText.text = FormatSpriteAmount(0);
         SetPopupTextAppearance(freeGamesEndLabels, 0f);
         SetFreeGamesPanelState(true, false, false, true);
+        AudioManager.Instance?.PlayFreeSpinTotalWin();
         SetSpinStopButtonStates(isSpinningState: false, isInteractable: false);
         SetButtonActive(wheelSpinButton2, wheelSpinButtonPortrait2, false);
         SetButtonInteractable(settingsOpenButton, settingsOpenButtonPortrait, false);
@@ -1722,9 +1746,29 @@ public class UIManager : MonoBehaviour
 
     internal Tween CountFeatureWin(TMP_Text winText, double totalWin)
     {
-        return DOVirtual.Float(0f, 1f, Mathf.Max(0.01f, freeGamesAmountCountDuration),
+        Tween count = DOVirtual.Float(0f, 1f, Mathf.Max(0.01f, freeGamesAmountCountDuration),
             progress => winText.text = FormatSpriteAmount(totalWin * progress))
             .SetLink(gameObject);
+        return WithNumberCountSound(count, totalWin);
+    }
+
+    private Tween WithNumberCountSound(Tween count, double totalWin)
+    {
+        if (totalWin <= 0d) return count;
+
+        return count.SetAutoKill(true)
+            .OnStart(() =>
+            {
+                if (isActiveAndEnabled && gameManager?.socketManager?.isConnected == true)
+                    AudioManager.Instance?.PlayNumberCount();
+            })
+            .OnKill(() => AudioManager.Instance?.StopNumberCount());
+    }
+
+    internal void StopFeatureWinAudio()
+    {
+        AudioManager.Instance?.StopFreeSpinTotalWin();
+        AudioManager.Instance?.StopNumberCount();
     }
 
     internal IEnumerator PlayFeaturePopupPhase(
@@ -1795,6 +1839,7 @@ public class UIManager : MonoBehaviour
         if (!isFreeGamesEndScreenActive || !isFreeGamesAmountAnimationComplete || isFreeGamesCollecting)
             return;
 
+        StopFeatureWinAudio();
         AudioManager.Instance?.PlayTakeButton();
         isFreeGamesCollecting = true;
         UpdateFeatureActionButtonsVisibility();
@@ -1819,6 +1864,8 @@ public class UIManager : MonoBehaviour
     private IEnumerator PlayFreeGamesSlotTransition(bool enteringFreeGames)
     {
         freeGamesSlotView.PrepareForFreeGamesTransition();
+        if (enteringFreeGames)
+            AudioManager.Instance?.PlayFeatureTransition();
 
         Vector3 normalScale = freeGamesSlotObject.localScale;
         float normalAlpha = freeGamesSlotHolder.alpha;
@@ -2506,6 +2553,7 @@ public class UIManager : MonoBehaviour
                 yield break;
 
             Spine.TrackEntry openingTrack = StartBigWinClip(opening, false);
+            AudioManager.Instance?.PlayBigWin();
             yield return ScaleBigWinAmount(openingTrack, Vector3.zero, bigWinAmountScale);
 
             if (!IsBigWinVisible)
@@ -2565,6 +2613,7 @@ public class UIManager : MonoBehaviour
 
     internal void HideBigWin()
     {
+        AudioManager.Instance?.StopBigWin();
         if (bigWinGraphic)
             bigWinGraphic.gameObject.SetActive(false);
         if (bigWinAmountText)
@@ -2655,6 +2704,8 @@ public class UIManager : MonoBehaviour
         SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, true);
 
         universalWinPopup.SetActive(true);
+        if (type == WinPopupType.FreeSpinComplete)
+            AudioManager.Instance?.PlayFreeSpinTotalWin();
         if (universalWinPopupRect)
         {
             universalWinPopupRect.localScale = Vector3.zero;
@@ -2688,6 +2739,8 @@ public class UIManager : MonoBehaviour
                 }
                 uwpWinTween = null;
             });
+            if (type == WinPopupType.FreeSpinComplete || type == WinPopupType.MoneyBagCollect)
+                WithNumberCountSound(uwpWinTween, winAmount);
         }
 
         if (uwpAutoCloseCoroutine != null) StopCoroutine(uwpAutoCloseCoroutine);
@@ -2732,6 +2785,7 @@ public class UIManager : MonoBehaviour
     {
         if (universalWinPopup == null || !universalWinPopup.activeSelf) return;
 
+        StopFeatureWinAudio();
         if (uwpWinTween != null)
         {
             uwpWinTween.Kill();

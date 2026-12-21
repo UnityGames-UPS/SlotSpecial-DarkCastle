@@ -37,6 +37,7 @@ public class SocketIOManager : MonoBehaviour
   private bool isDestroyed;  // True when scene is unloading or application is quitting
   private bool socketSetupStarted;
 
+  [SerializeField] private bool isAFKTimeoutNeeded = true;
   private bool hasFocus = true;
   private float focusLostTime = 0f;
   private Coroutine focusCheckRoutine;
@@ -485,7 +486,7 @@ public class SocketIOManager : MonoBehaviour
   {
     hasFocus = focus;
 
-    if (!focus)
+    if (!focus && isAFKTimeoutNeeded)
     {
       focusLostTime = Time.time;
       if (focusCheckRoutine == null && !isExiting && !isDestroyed)
@@ -503,7 +504,7 @@ public class SocketIOManager : MonoBehaviour
 
   private IEnumerator FocusTimeoutCheck()
   {
-    while (!hasFocus && !isExiting && !isDestroyed)
+    while (isAFKTimeoutNeeded && !hasFocus && !isExiting && !isDestroyed)
     {
       if (Time.time - focusLostTime >= maxBackgroundTime)
       {

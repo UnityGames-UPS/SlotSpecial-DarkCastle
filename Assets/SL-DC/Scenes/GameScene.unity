@@ -8202,7 +8202,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: fb81132d17d7b984f8a58f7a4db8be09, type: 2}
+  m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -19239,7 +19239,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: fb81132d17d7b984f8a58f7a4db8be09, type: 2}
+  m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -23878,7 +23878,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: fb81132d17d7b984f8a58f7a4db8be09, type: 2}
+  m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -45148,7 +45148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: 05992bede9824fd09a736e7c8a282b74
+  testToken: 380f2c6fd6f841cf8862e3da7921ccb8
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -45163,6 +45163,7 @@ MonoBehaviour:
   - {fileID: 1689736047}
   - {fileID: 1390618900}
   - {fileID: 18037864}
+  isAFKTimeoutNeeded: 0
   enablePingDebug: 0
 --- !u!4 &1236468291
 Transform:
@@ -48582,12 +48583,28 @@ MonoBehaviour:
   clipPopupOpenClose: {fileID: 8300000, guid: c2ed94ff9b16b4493b05db8e783049c7, type: 3}
   clipAutoplayPanelOpen: {fileID: 8300000, guid: b5fa0e1081b524a02aa50b9b2088ef61, type: 3}
   clipFreeSpinBg: {fileID: 8300000, guid: 7cf8eb8c66406634cabb7c10084cf8e2, type: 3}
-  clipSpinningReel: {fileID: 8300000, guid: bdc2ffa890cf6fc4da93c500ccb309e3, type: 3}
+  clipSpinningReel: {fileID: 8300000, guid: f84d64deb5febe74db60c29c73bb880f, type: 3}
   clipNormalWin: {fileID: 8300000, guid: 38f521df738c6f64faaca784fb564d5f, type: 3}
-  clipWinLineSwitch: {fileID: 8300000, guid: ef8ac191ddb79f24581016ddfe106c73, type: 3}
+  clipWinLineSwitch: {fileID: 8300000, guid: 229180e25f77a2f4396133c8392d2b5c, type: 3}
   clipReelStop: {fileID: 8300000, guid: e3c21998d61765c48ba9d8644616950d, type: 3}
   clipScatterInReel: {fileID: 8300000, guid: 5b21a126c53373a468c89b8d3ecc67af, type: 3}
   clipReelTension: {fileID: 8300000, guid: a0ad2fed0aaac304b866afb629764344, type: 3}
+  clipBonusHit: {fileID: 8300000, guid: 6361b844494a22b42a788794cfce9313, type: 3}
+  clipBonusIcon: {fileID: 8300000, guid: 29d62fd93208bae45961760d4330950a, type: 3}
+  clipFreeSpinTotalWin: {fileID: 8300000, guid: 5510deafe126d0049b0c3f310930084a, type: 3}
+  clipNumberCount: {fileID: 8300000, guid: 05e9960edc7c64941b975a5ca3e12fdf, type: 3}
+  clipBatFlight: {fileID: 8300000, guid: c8778a691e3cb8346adad2045a50aba1, type: 3}
+  clipFeatureTransition: {fileID: 8300000, guid: 3219d8550449e5e4d8b46da66d91a7d7, type: 3}
+  clipVampireLaughWin: {fileID: 8300000, guid: 3e06513543440174abf414020841363d, type: 3}
+  clipWildIcon: {fileID: 8300000, guid: ef38e602681ffaa4c8de619801cc6f7d, type: 3}
+  clipBonusBg: {fileID: 8300000, guid: 64af3707838146f4daf4de9e1edf55f1, type: 3}
+  clipCrowWin: {fileID: 8300000, guid: 18a8abf170a4b1a41912de4d6529b89c, type: 3}
+  clipFemaleVampireWin: {fileID: 8300000, guid: c5288bf7cf0cd604ca9aa756d991772c, type: 3}
+  clipRatWin: {fileID: 8300000, guid: 3d0d31cb1ad4beb44ab2920f3c016a0b, type: 3}
+  clipWolfWin: {fileID: 8300000, guid: ca4241a30ab159e459ce9dc565b9b112, type: 3}
+  clipBigWin: {fileID: 8300000, guid: 0bc3959bad2e5b243b402f3bfa7f3246, type: 3}
+  clipChestOpening: {fileID: 8300000, guid: db0d1c2b41e54774e9ae26bc4f10415b, type: 3}
+  clipCollectChestOpening: {fileID: 8300000, guid: 9d406841d5d91c94a8878f52493d999f, type: 3}
 --- !u!4 &1330086577
 Transform:
   m_ObjectHideFlags: 0
@@ -51672,7 +51689,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 28, y: 56}
+  m_AnchoredPosition: {x: 34, y: 67}
   m_SizeDelta: {x: 415.4, y: 80.377}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1395845629
@@ -54539,7 +54556,7 @@ MonoBehaviour:
   batTrailLifetime: 0.42
   batTrailStarSprites:
   - {fileID: 21300000, guid: 6a15c11b355316343ac23bd1ade3af08, type: 3}
-  batTrailColor: {r: 0.71670574, g: 0.4292453, b: 1, a: 0.95}
+  batTrailColor: {r: 0.71670574, g: 0.4292453, b: 1, a: 1}
   winLineObjects:
   - {fileID: 1338855579}
   - {fileID: 987426721}
@@ -57864,7 +57881,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -103}
-  m_SizeDelta: {x: 80, y: 80}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1550677471
 MonoBehaviour:
@@ -57903,7 +57920,7 @@ MonoBehaviour:
   referenceSize: {x: 100, y: 100}
   pivotOffset: {x: 0, y: 0}
   referenceScale: 1
-  layoutScale: 0.8
+  layoutScale: 1
   rectTransformSize: {x: 100, y: 100}
   editReferenceRect: 0
   updateWhenInvisible: 3
@@ -88452,7 +88469,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: fb81132d17d7b984f8a58f7a4db8be09, type: 2}
+  m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901

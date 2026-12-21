@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -20,6 +21,11 @@ public class AudioManager : MonoBehaviour
         _musicVolume  = PlayerPrefs.GetFloat(PrefKeyMusicVol, 0.5f);
         _sfxVolume    = PlayerPrefs.GetFloat(PrefKeySfxVol,   1.0f);
 
+        featurePanelSource = CreateSfxSource();
+        numberCountSource = CreateSfxSource();
+        batFlightSource = CreateSfxSource();
+        reelSpinSource = CreateSfxSource();
+        winningSymbolSource = CreateSfxSource();
         ApplyMusicVolume();
         ApplySfxVolume();
     }
@@ -51,6 +57,29 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipReelStop;
     [SerializeField] private AudioClip clipScatterInReel;
     [SerializeField] private AudioClip clipReelTension;
+    [SerializeField] private AudioClip clipBonusHit;
+    [SerializeField] private AudioClip clipBonusIcon;
+    [SerializeField] private AudioClip clipFreeSpinTotalWin;
+    [SerializeField] private AudioClip clipNumberCount;
+    [SerializeField] private AudioClip clipBatFlight;
+    [SerializeField] private AudioClip clipFeatureTransition;
+    [SerializeField] private AudioClip clipVampireLaughWin;
+    [SerializeField] private AudioClip clipWildIcon;
+    [SerializeField] private AudioClip clipBonusBg;
+    [SerializeField] private AudioClip clipCrowWin;
+    [SerializeField] private AudioClip clipFemaleVampireWin;
+    [SerializeField] private AudioClip clipRatWin;
+    [SerializeField] private AudioClip clipWolfWin;
+    [SerializeField] private AudioClip clipBigWin;
+    [SerializeField] private AudioClip clipChestOpening;
+    [SerializeField] private AudioClip clipCollectChestOpening;
+
+    private AudioSource featurePanelSource;
+    private AudioSource numberCountSource;
+    private AudioSource batFlightSource;
+    private AudioSource reelSpinSource;
+    private AudioSource winningSymbolSource;
+    private AudioClip backgroundBeforeBonus;
 
     private bool _musicEnabled = true;
     private bool _sfxEnabled   = true;
@@ -108,6 +137,80 @@ public class AudioManager : MonoBehaviour
         if (wheelSegmentSource != null) wheelSegmentSource.volume = v;
         if (reserveSource      != null) reserveSource.volume      = v;
         if (anticipationSource != null) anticipationSource.volume = v;
+        if (featurePanelSource != null) featurePanelSource.volume = v;
+        if (numberCountSource  != null) numberCountSource.volume  = v;
+        if (batFlightSource    != null) batFlightSource.volume    = v;
+        if (reelSpinSource     != null) reelSpinSource.volume     = v;
+        if (winningSymbolSource != null) winningSymbolSource.volume = v;
+    }
+
+    private AudioSource CreateSfxSource()
+    {
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.spatialBlend = 0f;
+        return source;
+    }
+
+    private void PlaySfxLoop(AudioSource source, AudioClip clip)
+    {
+        if (source == null || clip == null) return;
+        if (source.isPlaying && source.clip == clip) return;
+
+        source.clip = clip;
+        source.loop = true;
+        source.volume = _sfxEnabled ? _sfxVolume : 0f;
+        source.Play();
+    }
+
+    private void StopFeaturePanelSound(AudioClip clip)
+    {
+        if (featurePanelSource != null && featurePanelSource.clip == clip)
+            StopSource(featurePanelSource);
+    }
+
+    internal void PlayBonusHit() => PlaySfxLoop(featurePanelSource, clipBonusHit);
+    internal void StopBonusHit() => StopFeaturePanelSound(clipBonusHit);
+    internal void PlayBonusIcon() => PlayUISound(clipBonusIcon);
+    internal void PlayFreeSpinTotalWin() => PlaySfxLoop(featurePanelSource, clipFreeSpinTotalWin);
+    internal void StopFreeSpinTotalWin() => StopFeaturePanelSound(clipFreeSpinTotalWin);
+    internal void PlayBigWin() => PlaySfxLoop(featurePanelSource, clipBigWin);
+    internal void StopBigWin() => StopFeaturePanelSound(clipBigWin);
+    internal void PlayChestOpening(bool isCollect) => PlayUISound(isCollect ? clipCollectChestOpening : clipChestOpening);
+    internal void PlayNumberCount() => PlaySfxLoop(numberCountSource, clipNumberCount);
+    internal void StopNumberCount() => StopSource(numberCountSource);
+    internal void PlayBatFlight() => PlaySfxLoop(batFlightSource, clipBatFlight);
+    internal void StopBatFlight() => StopSource(batFlightSource);
+    internal void PlayFeatureTransition() => PlayUISound(clipFeatureTransition);
+    internal void PlayWildIcon() => PlayUISound(clipWildIcon);
+
+    internal void PlayWinningSymbolSounds(List<WinLine> winLines)
+    {
+        if (!_sfxEnabled || winLines == null) return;
+
+        var playedSymbols = new HashSet<int>();
+        foreach (WinLine line in winLines)
+        {
+            if (line == null || line.winAmount <= 0d || !playedSymbols.Add(line.symbolId))
+                continue;
+
+            AudioClip clip = line.symbolId switch
+            {
+                3 => clipFemaleVampireWin,
+                4 => clipVampireLaughWin,
+                5 => clipWolfWin,
+                6 => clipCrowWin,
+                7 => clipRatWin,
+                _ => null
+            };
+            if (clip != null && winningSymbolSource != null)
+                winningSymbolSource.PlayOneShot(clip);
+        }
+    }
+
+    internal void StopWinningSymbolSounds()
+    {
+        StopSource(winningSymbolSource);
     }
 
     /// <summary>
@@ -160,6 +263,28 @@ public class AudioManager : MonoBehaviour
     }
 
     internal void PlayMainBg() => PlayBgMusic();
+
+    internal void PlayBonusBg()
+    {
+        if (bgMusicSource == null || clipBonusBg == null || bgMusicSource.clip == clipBonusBg)
+            return;
+
+        backgroundBeforeBonus = bgMusicSource.clip;
+        PlayLoop(bgMusicSource, clipBonusBg);
+    }
+
+    internal void StopBonusBg()
+    {
+        if (bgMusicSource == null || clipBonusBg == null || bgMusicSource.clip != clipBonusBg)
+            return;
+
+        AudioClip restoreClip = backgroundBeforeBonus != null ? backgroundBeforeBonus : clipGameMainBg;
+        backgroundBeforeBonus = null;
+        if (restoreClip != null)
+            PlayLoop(bgMusicSource, restoreClip);
+        else
+            StopSource(bgMusicSource);
+    }
 
     internal void StopBgMusic()
     {
@@ -226,21 +351,12 @@ public class AudioManager : MonoBehaviour
     // 9. Spinning Reel Loop
     internal void PlaySpinningReel()
     {
-        if (!_sfxEnabled || wheelSegmentSource == null || clipSpinningReel == null) return;
-        if (wheelSegmentSource.isPlaying && wheelSegmentSource.clip == clipSpinningReel) return;
-
-        wheelSegmentSource.clip = clipSpinningReel;
-        wheelSegmentSource.loop = true;
-        wheelSegmentSource.volume = _sfxVolume;
-        wheelSegmentSource.Play();
+        PlaySfxLoop(reelSpinSource, clipSpinningReel);
     }
 
     internal void StopSpinningReel()
     {
-        if (wheelSegmentSource != null && wheelSegmentSource.clip == clipSpinningReel)
-        {
-            StopSource(wheelSegmentSource);
-        }
+        StopSource(reelSpinSource);
     }
 
     // 10. Normal Win

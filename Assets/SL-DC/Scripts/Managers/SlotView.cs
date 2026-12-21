@@ -993,6 +993,7 @@ public class SlotView : MonoBehaviour
         view.coffin.AnimationState.ClearTracks();
         view.coffin.Skeleton.SetToSetupPose();
         var reveal = view.coffin.AnimationState.SetAnimation(0, "Pop_Up", false);
+        AudioManager.Instance?.PlayWildIcon();
         wildRevealEndsAt = Mathf.Max(wildRevealEndsAt, Time.time + reveal.Animation.Duration);
     }
 
@@ -1137,6 +1138,9 @@ public class SlotView : MonoBehaviour
             reels[column] = reel;
         }
 
+        for (int column = 0; column < reels.Length; column++)
+            reels[column].trail = GetBatFlightTrail(column);
+
         batReels = reels;
     }
 
@@ -1223,10 +1227,7 @@ public class SlotView : MonoBehaviour
             }
 
             if (flight == null)
-            {
                 flight = DOTween.Sequence();
-                reel.trail = GetBatFlightTrail(column);
-            }
             AppendBatFlight(flight, cell, reel.sockets[nextSocket], reel.trail);
             nextSocket++;
         }
@@ -1262,7 +1263,11 @@ public class SlotView : MonoBehaviour
         }
 
         BatFlightTrail trail = batTrailLayer.GetChild(column).GetComponent<BatFlightTrail>();
-        trail.SetStarSprites(batTrailStarSprites);
+        float trailWindow = batFlightDuration > 0f
+            ? Mathf.Clamp01(batTrailLifetime / batFlightDuration)
+            : 0f;
+
+        trail.Configure(batTrailStarSprites, trailWindow);
         trail.color = batTrailColor;
         return trail;
     }
@@ -1287,9 +1292,6 @@ public class SlotView : MonoBehaviour
         Vector3 end = bat.parent.InverseTransformPoint(socket.position);
         Vector3 delta = end - start;
         Vector3 center = (start + end) * 0.5f - new Vector3(delta.y, -delta.x, 0f) * 0.5f;
-        float trailWindow = batFlightDuration > 0f
-            ? Mathf.Clamp01(batTrailLifetime / batFlightDuration)
-            : 0f;
 
         Vector3 PointOnArc(float progress)
         {
@@ -1313,7 +1315,7 @@ public class SlotView : MonoBehaviour
             bat.localPosition = PointOnArc(progress);
             bat.localEulerAngles = new Vector3(
                 startAngles.x, startAngles.y, Mathf.LerpAngle(startAngles.z, -30f, progress));
-            trail.Draw(samplePath, time, trailWindow, batTrailStarSize);
+            trail.Draw(samplePath, time, batTrailStarSize);
         }).SetEase(Ease.Linear));
         flight.AppendCallback(() =>
         {
@@ -1334,6 +1336,7 @@ public class SlotView : MonoBehaviour
 
     private void ResetBatFlights()
     {
+        AudioManager.Instance?.StopBatFlight();
         pendingSpinResult = null;
         foreach (BatReel reel in batReels)
         {
@@ -1681,8 +1684,10 @@ public class SlotView : MonoBehaviour
 
         if (System.Array.Exists(batReels, reel => reel.flight?.IsActive() == true))
         {
+            AudioManager.Instance?.PlayBatFlight();
             yield return new WaitUntil(() => System.Array.TrueForAll(
                 batReels, reel => reel.flight?.IsActive() != true));
+            AudioManager.Instance?.StopBatFlight();
         }
 
         RevealAwardedWildReels();
@@ -1737,6 +1742,8 @@ public class SlotView : MonoBehaviour
                 AudioManager.Instance?.PlayReelStop();
                 if (CountScatterSymbols(targetSymbols) > 0)
                     AudioManager.Instance?.PlayScatterInReel();
+                if (gameManager?.gameConfig != null && targetSymbols.Contains(gameManager.gameConfig.bonusSymbolId))
+                    AudioManager.Instance?.PlayBonusIcon();
             });
 
         float elapsed = 0f;
@@ -2033,7 +2040,11 @@ public class SlotView : MonoBehaviour
         }
 
         bool freeSpinTrigger = gameManager?.lastResult?.freeSpinData?.isTriggered == true;
-        yield return AnimateWinPositions(allWinPositions, triggerCycles);
+        yield return AnimateWinPositions(
+            allWinPositions,
+            triggerCycles,
+            onStarted: () => AudioManager.Instance?.PlayWinningSymbolSounds(displayWinLines));
+        AudioManager.Instance?.StopWinningSymbolSounds();
 
         HideAllWinLineTexts();
         HideWinLinePresentation();
@@ -2063,7 +2074,7 @@ public class SlotView : MonoBehaviour
 
     private IEnumerator AnimateWinPositions(
         IEnumerable<int> flatPositions, int loopCount, System.Func<bool> continuePlayback = null,
-        bool showWinBoxes = true)
+        bool showWinBoxes = true, System.Action onStarted = null)
     {
         int reelCount = ReelCount;
         if (flatPositions == null || reelCount == 0) yield break;
@@ -2101,6 +2112,8 @@ public class SlotView : MonoBehaviour
                 active.Add((column, row, controller, winBox));
             }
         }
+
+        onStarted?.Invoke();
 
         if (active.Count == 0)
         {
@@ -2313,6 +2326,7 @@ public class SlotView : MonoBehaviour
 
     private void KillWinTweens(bool stopCoroutine = true)
     {
+        AudioManager.Instance?.StopWinningSymbolSounds();
         for (int column = 0; column < ReelCount; column++)
         {
             if (!IsCoffinVisible(column)) continue;
